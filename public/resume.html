@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanjala Habib Sadik — Resume</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent:#16a34a; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family:"Archivo",system-ui,sans-serif; color:var(--ink); background:#e5e7eb; line-height:1.5; }
+    .toolbar { position:sticky; top:0; display:flex; gap:10px; justify-content:center; padding:14px; background:#0f172a; }
+    .toolbar button { font:inherit; font-weight:600; cursor:pointer; border:none; border-radius:8px; padding:10px 18px; background:var(--accent); color:#fff; }
+    .toolbar button.alt { background:#1e293b; }
+    .page { max-width:820px; margin:24px auto; background:#fff; padding:48px 52px; box-shadow:0 10px 40px rgba(0,0,0,.15); }
+    h1 { font-family:"Space Grotesk",sans-serif; font-size:34px; letter-spacing:-.5px; }
+    .role { color:var(--accent); font-weight:600; font-size:15px; margin-top:2px; letter-spacing:.3px; }
+    .contact { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; font-size:13px; color:var(--muted); }
+    .contact a { color:var(--muted); text-decoration:none; }
+    h2 { font-family:"Space Grotesk",sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin:26px 0 12px; padding-bottom:6px; border-bottom:1.5px solid var(--line); }
+    p.summary { font-size:13.5px; color:#334155; }
+    .row { display:flex; justify-content:space-between; gap:12px; margin-bottom:3px; }
+    .row .title { font-weight:600; font-size:14px; }
+    .row .meta { font-size:12px; color:var(--muted); white-space:nowrap; }
+    .item { margin-bottom:14px; }
+    .item ul { margin:4px 0 0 16px; }
+    .item li { font-size:13px; color:#334155; margin-bottom:2px; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+    .tag { font-size:11.5px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; border-radius:5px; padding:2px 8px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; }
+    .skill-line { font-size:13px; margin-bottom:5px; }
+    .skill-line b { font-family:"Space Grotesk",sans-serif; color:var(--ink); }
+    a.proj { color:var(--accent); text-decoration:none; font-size:12px; }
+    @media print {
+      .toolbar { display:none; }
+      body { background:#fff; }
+      .page { box-shadow:none; margin:0; max-width:none; padding:0 12mm; }
+      @page { size:A4; margin:12mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">⬇ Download PDF</button>
+    <button class="alt" onclick="window.location.href='/'">← Back to Portfolio</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <h1>Hanjala Habib Sadik</h1>
+      <div class="role">Full-Stack Web Developer</div>
+      <div class="contact">
+        <a href="mailto:Sadik.work.bd@gmail.com">Sadik.work.bd@gmail.com</a>
+        <span>Dhaka, Bangladesh</span>
+        <a href="https://github.com/sadikworkbd5622">github.com/sadikworkbd5622</a>
+        <a href="https://www.linkedin.com/in/hanjala-habib-sadik-644680346/">linkedin.com/in/hanjala-habib-sadik</a>
+      </div>
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p class="summary">
+      Full-stack developer specializing in scalable web applications with the MERN stack, Next.js, Firebase, and
+      Tailwind CSS. Experienced in building real-time platforms (Socket.io) and AI-integrated features (Google GenAI).
+      Proven track record delivering production-ready apps across e-commerce, sports analytics, and community platforms.
+      Currently pursuing a B.Sc. in CSE at Daffodil International University.
+    </p>
+
+    <h2>Technical Skills</h2>
+    <div class="skill-line"><b>Frontend:</b> React 18/19, Next.js, JavaScript, TypeScript, Tailwind CSS, DaisyUI, Vite, Redux</div>
+    <div class="skill-line"><b>Backend:</b> Node.js, Express, REST APIs, Socket.io, JWT, Nodemailer</div>
+    <div class="skill-line"><b>Database &amp; Cloud:</b> MongoDB, Firebase Firestore, Firebase Auth, MySQL, Redis, Vercel, Firebase Hosting</div>
+    <div class="skill-line"><b>Languages &amp; AI:</b> JavaScript, TypeScript, Python, Java, C/C++, Google GenAI integration</div>
+    <div class="skill-line"><b>Tools:</b> Git, GitHub Actions, Docker, Postman, Figma, Linux</div>
+
+    <h2>Featured Projects</h2>
+    <div class="item">
+      <div class="row">
+        <span class="title">MessPRO — Meal Management System</span>
+        <span class="meta"><a class="proj" href="https://meal-management-3a66d.web.app/">Live</a> · React 19, Firebase</span>
+      </div>
+      <ul>
+        <li>Full-stack meal tracking & mess management with real-time Firestore sync and Firebase Auth.</li>
+        <li>AI-powered meal suggestions via Google GenAI; automated email notifications with EmailJS.</li>
+      </ul>
+      <div class="tags"><span class="tag">React 19</span><span class="tag">Firebase</span><span class="tag">Tailwind</span><span class="tag">EmailJS</span><span class="tag">Google GenAI</span></div>
+    </div>
+    <div class="item">
+      <div class="row">
+        <span class="title">CricketHub-BD — Cricket Community Platform</span>
+        <span class="meta"><a class="proj" href="https://crickethub-bd.vercel.app">Live</a> · MERN, Socket.io</span>
+      </div>
+      <ul>
+        <li>Real-time chat and match analytics with Socket.io; JWT-secured REST APIs with rate limiting & validation.</li>
+        <li>Separate admin dashboard; deployed on Vercel with analytics & speed insights.</li>
+      </ul>
+      <div class="tags"><span class="tag">React 19</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Socket.io</span><span class="tag">JWT</span></div>
+    </div>
+    <div class="item">
+      <div class="row">
+        <span class="title">Boi Poka — Book Discovery Platform</span>
+        <span class="meta"><a class="proj" href="https://boipokabd2026.vercel.app">Live</a> · React 18, Firebase</span>
+      </div>
+      <ul>
+        <li>Book discovery & community app with advanced search, favourites, reviews, and ratings.</li>
+      </ul>
+      <div class="tags"><span class="tag">React 18</span><span class="tag">Firebase</span><span class="tag">DaisyUI</span></div>
+    </div>
+    <div class="item">
+      <div class="row">
+        <span class="title">E-commerce Client — Storefront Frontend</span>
+        <span class="meta"><a class="proj" href="https://github.com/cpcdiu/ecommerce-client">GitHub</a> · React 18, Vite</span>
+      </div>
+      <ul>
+        <li>Product listings, shopping cart, authentication, and order management flows.</li>
+      </ul>
+      <div class="tags"><span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span></div>
+    </div>
+
+    <h2>Education</h2>
+    <div class="row">
+      <span class="title">B.Sc. in Computer Science & Engineering</span>
+      <span class="meta">Daffodil International University</span>
+    </div>
+    <div style="font-size:13px;color:#334155;">Dhaka, Bangladesh — Coursework in Data Structures, Algorithms, DBMS, Software Engineering & AI.</div>
+  </div>
+</body>
+</html>
