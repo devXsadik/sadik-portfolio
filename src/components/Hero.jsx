@@ -19,28 +19,28 @@ const stats = [
 ];
 
 const floatingBadges = [
-  { label: 'React', className: 'top-6 -left-6 sm:-left-10', delay: 0 },
-  { label: 'Node.js', className: 'top-1/3 -right-6 sm:-right-12', delay: 0.6 },
-  { label: 'MongoDB', className: 'bottom-24 -left-6 sm:-left-14', delay: 1.2 },
-  { label: 'Next.js', className: 'bottom-10 -right-4 sm:-right-10', delay: 0.9 },
+  { label: 'React', className: 'top-4 -left-3 sm:top-6 sm:-left-10', delay: 0 },
+  { label: 'Node.js', className: 'top-1/3 -right-3 sm:-right-12', delay: 0.6 },
+  { label: 'MongoDB', className: 'bottom-20 -left-3 sm:bottom-24 sm:-left-14', delay: 1.2 },
+  { label: 'Next.js', className: 'bottom-8 -right-2 sm:bottom-10 sm:-right-10', delay: 0.9 },
 ];
 
 const Hero = () => {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
+    <section id="hero" className="relative min-h-screen flex items-center overflow-x-hidden pt-20 pb-16 sm:pt-24">
       <div className="absolute inset-0 grid-bg" />
       <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px]" />
       <div className="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-emerald-500/[0.07] blur-[140px]" />
 
       <div className="section-container px-6 w-full relative z-10">
         {/* Framed hero with corner brackets */}
-        <div className="relative rounded-[2rem] border border-zinc-800/60 bg-zinc-950/30 backdrop-blur-sm px-6 sm:px-10 lg:px-14 py-12 lg:py-16">
+        <div className="relative rounded-[2rem] border border-zinc-800/60 bg-zinc-950/30 backdrop-blur-sm px-4 sm:px-10 lg:px-14 py-10 sm:py-12 lg:py-16">
           <span className="pointer-events-none absolute -top-px -left-px w-10 h-10 border-t-2 border-l-2 border-emerald-500/50 rounded-tl-[2rem]" />
           <span className="pointer-events-none absolute -top-px -right-px w-10 h-10 border-t-2 border-r-2 border-emerald-500/50 rounded-tr-[2rem]" />
           <span className="pointer-events-none absolute -bottom-px -left-px w-10 h-10 border-b-2 border-l-2 border-emerald-500/50 rounded-bl-[2rem]" />
           <span className="pointer-events-none absolute -bottom-px -right-px w-10 h-10 border-b-2 border-r-2 border-emerald-500/50 rounded-br-[2rem]" />
 
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 sm:gap-12 lg:gap-10 items-center">
             <motion.div variants={container} initial="hidden" animate="show" className="order-2 lg:order-1">
               <motion.div variants={item} className="flex items-center gap-3 mb-6">
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
@@ -72,7 +72,7 @@ const Hero = () => {
                 production-ready products.
               </motion.p>
 
-              <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-4">
+              <motion.div variants={item} className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a href="#projects" className="btn-primary">
                   View My Work
                   <ArrowDown size={18} />
@@ -83,7 +83,7 @@ const Hero = () => {
                 </a>
               </motion.div>
 
-              <motion.div variants={item} className="mt-10 flex items-center gap-5">
+              <motion.div variants={item} className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
                 {[
                   { Icon: Github, href: 'https://github.com/sadikworkbd5622', label: 'GitHub' },
                   { Icon: Linkedin, href: 'https://www.linkedin.com/in/hanjala-habib-sadik-644680346/', label: 'LinkedIn' },
@@ -101,7 +101,7 @@ const Hero = () => {
                   </a>
                 ))}
                 <div className="h-8 w-px bg-zinc-800" />
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5">
                   {stats.map((s) => (
                     <div key={s.label}>
                       <p className="font-display text-xl font-bold text-emerald-400 leading-none">{s.value}</p>
@@ -119,7 +119,8 @@ const Hero = () => {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
               className="order-1 lg:order-2 flex justify-center lg:justify-end"
             >
-              <div className="relative w-[20rem] sm:w-[22rem]">
+              {/* Extra padding on mobile so floating badges don't overflow the section */}
+              <div className="relative w-[16rem] xs:w-[18rem] sm:w-[22rem] mx-8 sm:mx-10">
                 <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,_rgba(34,197,94,0.25)_0%,_transparent_62%)] blur-2xl scale-125" />
 
                 <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/60 backdrop-blur-sm overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
@@ -163,7 +164,7 @@ const Hero = () => {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 1, duration: 0.5 }}
-                  className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-xl border border-emerald-500/25 bg-zinc-900/95 backdrop-blur px-4 py-2.5 shadow-xl"
+                  className="absolute -bottom-4 sm:-bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-xl border border-emerald-500/25 bg-zinc-900/95 backdrop-blur px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl whitespace-nowrap"
                 >
                   <span className="grid place-items-center w-9 h-9 rounded-lg bg-emerald-500/15">
                     <Zap className="text-emerald-400" size={17} />
