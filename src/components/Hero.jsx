@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowDown, Github, Linkedin, Mail, Sparkles, Zap, FileText } from 'lucide-react';
+import { ArrowDown, Sparkles, FileText } from 'lucide-react';
 import { motion } from 'motion/react';
 import hanjalaPhoto from '../assets/hanjala.png';
+import { SOCIALS, PERSONAL } from '../data/constants';
 
 const container = {
   hidden: {},
@@ -12,16 +13,9 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const stats = [
-  { value: '6+', label: 'Projects Built' },
-  { value: '3', label: 'Live Apps' },
-  { value: '12+', label: 'Technologies' },
-];
-
 const floatingBadges = [
   { label: 'React', className: 'top-4 -left-3 sm:top-6 sm:-left-10', delay: 0 },
   { label: 'Node.js', className: 'top-1/3 -right-3 sm:-right-12', delay: 0.6 },
-  { label: 'MongoDB', className: 'bottom-20 -left-3 sm:bottom-24 sm:-left-14', delay: 1.2 },
   { label: 'Next.js', className: 'bottom-8 -right-2 sm:bottom-10 sm:-right-10', delay: 0.9 },
 ];
 
@@ -50,7 +44,7 @@ const Hero = () => {
                   </span>
                   Available for work
                 </span>
-                <span className="text-xs font-mono text-zinc-500">Dhaka, BD · UTC+6</span>
+                <span className="text-xs font-mono text-zinc-500">{PERSONAL.location} · {PERSONAL.timezone}</span>
               </motion.div>
 
               <motion.p variants={item} className="font-mono text-sm text-emerald-400 mb-3">
@@ -84,11 +78,7 @@ const Hero = () => {
               </motion.div>
 
               <motion.div variants={item} className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
-                {[
-                  { Icon: Github, href: 'https://github.com/sadikworkbd5622', label: 'GitHub' },
-                  { Icon: Linkedin, href: 'https://www.linkedin.com/in/hanjala-habib-sadik-644680346/', label: 'LinkedIn' },
-                  { Icon: Mail, href: 'mailto:Sadik.work.bd@gmail.com', label: 'Email' },
-                ].map(({ Icon, href, label }) => (
+                {SOCIALS.map(({ Icon, href, label }) => (
                   <a
                     key={label}
                     href={href}
@@ -100,15 +90,6 @@ const Hero = () => {
                     <Icon size={19} />
                   </a>
                 ))}
-                <div className="h-8 w-px bg-zinc-800" />
-                <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-                  {stats.map((s) => (
-                    <div key={s.label}>
-                      <p className="font-display text-xl font-bold text-emerald-400 leading-none">{s.value}</p>
-                      <p className="mt-1 text-[10px] text-zinc-500 whitespace-nowrap">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
               </motion.div>
             </motion.div>
 
@@ -136,6 +117,9 @@ const Hero = () => {
                     <img
                       src={hanjalaPhoto}
                       alt="Hanjala Habib Sadik"
+                      width={352}
+                      height={440}
+                      fetchPriority="high"
                       className="relative w-full h-auto object-contain select-none"
                       draggable="false"
                     />
@@ -167,7 +151,7 @@ const Hero = () => {
                   className="absolute -bottom-4 sm:-bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-xl border border-emerald-500/25 bg-zinc-900/95 backdrop-blur px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl whitespace-nowrap"
                 >
                   <span className="grid place-items-center w-9 h-9 rounded-lg bg-emerald-500/15">
-                    <Zap className="text-emerald-400" size={17} />
+                    <Sparkles className="text-emerald-400" size={17} />
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-zinc-100 leading-none">CSE @ DIU</p>
