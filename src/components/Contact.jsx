@@ -87,7 +87,9 @@ const Contact = () => {
               messages: [
                 {
                   role: 'system',
-                  content: 'You are an AI lead analyst for a portfolio developer. Analyze the inquiry and return a 2-line summary: line 1 "🎯 Intent: [Category]" (e.g. Job Offer, Project Contract, General Inquiry), line 2 "💡 Summary: [One short sentence summarizing client needs]". Keep it extremely concise and direct.',
+                  content: `You are an elite executive CRM analyst for Hanjala Habib Sadik, a Full-Stack Web Developer. Analyze the contact form inquiry and output exact HTML briefing inside 2 lines without markdown codeblocks or extra text:
+Line 1: 🎯 <b>Classification:</b> [Job Offer / Contract Inquiry / Collaboration / General Greeting / Spam]
+Line 2: 🔍 <b>Executive Briefing:</b> [1 clear, professional sentence summarizing what the client wants or recommending next steps. Never use robotic phrases like 'unknown purpose'. Be insightful and polished.]`,
                 },
                 {
                   role: 'user',
@@ -95,14 +97,14 @@ const Contact = () => {
                 },
               ],
               temperature: 0.3,
-              max_tokens: 100,
+              max_tokens: 120,
             }),
           });
           if (aiResponse.ok) {
             const aiData = await aiResponse.json();
             const analysis = aiData.choices?.[0]?.message?.content?.trim();
             if (analysis) {
-              aiSummarySection = `\n\n<b>💡 AI Lead Analysis:</b>\n${analysis}`;
+              aiSummarySection = `\n━━━━━━━━━━━━━━━━━━━━\n💡 <b>AI EXECUTIVE SUMMARY</b>\n<blockquote>${analysis}</blockquote>`;
             }
           }
         } catch (err) {
@@ -110,11 +112,12 @@ const Contact = () => {
         }
       }
 
-      const telegramMessage = `<b>📩 New Contact Form Submission</b>\n\n<b>👤 Name:</b>\n${name}\n\n<b>📧 Email:</b>\n${email}\n\n<b>📝 Subject:</b>\n${subject}\n\n<b>💬 Message:</b>\n${message}\n\n<b>🕒 Submitted At:</b>\n${formattedDate}\n\n<b>🌐 Source:</b>\n${sourceUrl}${aiSummarySection}`;
+      const telegramMessage = `⚡ <b>NEW PORTFOLIO INQUIRY</b> ⚡\n━━━━━━━━━━━━━━━━━━━━\n\n<blockquote>👤 <b>Client Name:</b>\n${name}\n\n📧 <b>Contact Email:</b>\n<code>${email}</code>\n\n📝 <b>Subject:</b>\n${subject}\n\n💬 <b>Message Content:</b>\n<i>"${message}"</i></blockquote>${aiSummarySection}\n━━━━━━━━━━━━━━━━━━━━\n🕒 <b>Submitted:</b> <code>${formattedDate}</code>\n🌐 <b>Source URL:</b> <code>${sourceUrl}</code>`;
 
       const promises = [];
 
       if (hasTelegram) {
+        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Re: ${subject || 'Portfolio Inquiry'}`)}`;
         const sendTelegram = fetch(`https://api.telegram.org/bot${TELEGRAM.botToken}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -122,9 +125,23 @@ const Contact = () => {
             chat_id: TELEGRAM.chatId,
             text: telegramMessage,
             parse_mode: 'HTML',
+            reply_markup: {
+              inline_keyboard: [
+                [
+                  {
+                    text: `📧 Open Gmail to Reply (${name})`,
+                    url: gmailComposeUrl,
+                  },
+                ],
+              ],
+            },
           }),
-        }).then(res => {
-          if (!res.ok) throw new Error(`Telegram error status ${res.status}`);
+        }).then(async res => {
+          if (!res.ok) {
+            const errText = await res.text();
+            console.error('Telegram API error response:', res.status, errText);
+            throw new Error(`Telegram error status ${res.status}: ${errText}`);
+          }
           return res.json();
         });
         promises.push(sendTelegram);
