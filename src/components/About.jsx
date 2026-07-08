@@ -1,6 +1,7 @@
 import React from 'react';
 import { Code2, Cloud, Cpu, GraduationCap, MapPin, Briefcase } from 'lucide-react';
 import Reveal from './Reveal';
+import { PERSONAL } from '../data/constants';
 
 const highlights = [
   {
@@ -21,9 +22,15 @@ const highlights = [
 ];
 
 const facts = [
-  { icon: GraduationCap, label: 'CSE @ Daffodil International University' },
-  { icon: MapPin, label: 'Based in Dhaka, Bangladesh' },
+  { icon: GraduationCap, label: `CSE @ ${PERSONAL.university}` },
+  { icon: MapPin, label: `Based in ${PERSONAL.location}` },
   { icon: Briefcase, label: 'Open to freelance & full-time roles' },
+];
+
+const stats = [
+  { value: '6+', label: 'Projects Built' },
+  { value: '3', label: 'Live Apps' },
+  { value: '12+', label: 'Technologies' },
 ];
 
 const About = () => {
@@ -58,7 +65,7 @@ const About = () => {
               </p>
             </Reveal>
 
-            <div className="space-y-3">
+            <div className="space-y-3 mb-8">
               {facts.map((f, i) => (
                 <Reveal key={f.label} delay={0.2 + i * 0.06} direction="left">
                   <div className="flex items-center gap-3 text-zinc-300">
@@ -70,6 +77,18 @@ const About = () => {
                 </Reveal>
               ))}
             </div>
+
+            {/* Stats moved from Hero */}
+            <Reveal delay={0.3}>
+              <div className="flex items-center gap-6 sm:gap-8 pt-6 border-t border-zinc-800/60">
+                {stats.map((s) => (
+                  <div key={s.label} className="text-center">
+                    <p className="font-display text-2xl font-bold text-emerald-400 leading-none">{s.value}</p>
+                    <p className="mt-1.5 text-[11px] text-zinc-500 whitespace-nowrap">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
 
           <div className="space-y-5">
