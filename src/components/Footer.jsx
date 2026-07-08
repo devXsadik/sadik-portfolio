@@ -1,20 +1,6 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
-
-const navLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Journey', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const socials = [
-  { Icon: Github, href: 'https://github.com/sadikworkbd5622', label: 'GitHub' },
-  { Icon: Linkedin, href: 'https://www.linkedin.com/in/hanjala-habib-sadik-644680346/', label: 'LinkedIn' },
-  { Icon: Mail, href: 'mailto:Sadik.work.bd@gmail.com', label: 'Email' },
-];
+import { Heart, ArrowUp } from 'lucide-react';
+import { NAV_LINKS, SOCIALS, PERSONAL } from '../data/constants';
 
 const Footer = () => {
   return (
@@ -25,14 +11,14 @@ const Footer = () => {
           <div className="max-w-sm">
             <a href="#hero" className="font-display text-2xl font-bold tracking-tight cursor-pointer">
               <span className="text-emerald-400">&lt;</span>
-              <span className="text-zinc-100">Sadik</span>
+              <span className="text-zinc-100">{PERSONAL.shortName}</span>
               <span className="text-emerald-400">/&gt;</span>
             </a>
             <p className="mt-4 text-zinc-400 text-sm leading-relaxed">
               Full-stack web developer crafting fast, scalable, and beautiful digital experiences.
             </p>
             <div className="mt-5 flex items-center gap-3">
-              {socials.map(({ Icon, href, label }) => (
+              {SOCIALS.map(({ Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
@@ -52,7 +38,7 @@ const Footer = () => {
               Navigation
             </h3>
             <ul className="grid grid-cols-2 gap-x-10 gap-y-2.5">
-              {navLinks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -68,7 +54,7 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-zinc-500 text-sm flex items-center gap-1.5">
-            Built with <Heart size={13} className="text-emerald-400 fill-emerald-400" /> by Hanjala Habib Sadik
+            Built with <Heart size={13} className="text-emerald-400 fill-emerald-400" /> by {PERSONAL.name}
             <span className="text-zinc-700">·</span> © {new Date().getFullYear()}
           </p>
           <a
