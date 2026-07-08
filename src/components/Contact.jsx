@@ -1,20 +1,26 @@
-import React, { useRef, useState } from 'react';
-import { Mail, MapPin, Send, Github, Linkedin, ArrowUpRight, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import React, { useRef, useState, useCallback } from 'react';
+import { Mail, MapPin, Send, ArrowUpRight, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import Reveal from './Reveal';
+import { SOCIALS, PERSONAL } from '../data/constants';
 
 const EMAILJS = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
   templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 };
-const EMAIL_TO = 'Sadik.work.bd@gmail.com';
+
+const TELEGRAM = {
+  botToken: import.meta.env.VITE_TELEGRAM_BOT_TOKEN,
+  chatId: import.meta.env.VITE_TELEGRAM_CHAT_ID,
+};
+
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 
 const contactInfo = [
-  { icon: Mail, title: 'Email', value: 'Sadik.work.bd@gmail.com', href: 'mailto:Sadik.work.bd@gmail.com' },
-  { icon: MapPin, title: 'Location', value: 'Dhaka, Bangladesh', href: null },
-  { icon: Github, title: 'GitHub', value: '@sadikworkbd5622', href: 'https://github.com/sadikworkbd5622' },
-  { icon: Linkedin, title: 'LinkedIn', value: '/in/hanjala-habib-sadik', href: 'https://www.linkedin.com/in/hanjala-habib-sadik-644680346/' },
+  { icon: Mail, title: 'Email', value: PERSONAL.email, href: `mailto:${PERSONAL.email}` },
+  { icon: MapPin, title: 'Location', value: PERSONAL.location, href: null },
+  ...SOCIALS.filter(s => s.label !== 'Email').map(s => ({ icon: s.Icon, title: s.label, value: s.handle, href: s.href })),
 ];
 
 const inputBase =
@@ -23,20 +29,124 @@ const inputBase =
 const Contact = () => {
   const formRef = useRef(null);
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [errors, setErrors] = useState({});
+
+  const validate = useCallback(() => {
+    const form = formRef.current;
+    const data = new FormData(form);
+    const newErrors = {};
+    const name = (data.get('name') || '').toString().trim();
+    const email = (data.get('email') || '').toString().trim();
+    const message = (data.get('message') || '').toString().trim();
+    if (!name) newErrors.name = 'Name is required';
+    if (!email) newErrors.email = 'Email is required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) newErrors.email = 'Enter a valid email';
+    if (!message || message.length < 10) newErrors.message = 'Message must be at least 10 characters';
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!validate()) return;
     const form = formRef.current;
+    const data = new FormData(form);
 
-    if (EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey) {
+    const name = (data.get('name') || '').toString().trim();
+    const email = (data.get('email') || '').toString().trim();
+    const subject = (data.get('subject') || 'Portfolio Website').toString().trim();
+    const message = (data.get('message') || '').toString().trim();
+
+    const formattedDate = new Date().toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+    const sourceUrl = window.location.origin;
+
+    const hasTelegram = Boolean(TELEGRAM.botToken && TELEGRAM.chatId);
+    const hasEmailJS = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
+
+    if (hasTelegram || hasEmailJS) {
+      setStatus('sending');
+
+      let aiSummarySection = '';
+      if (GROQ_API_KEY && hasTelegram) {
+        try {
+          const aiResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${GROQ_API_KEY}`,
+            },
+            body: JSON.stringify({
+              model: 'llama-3.1-8b-instant',
+              messages: [
+                {
+                  role: 'system',
+                  content: 'You are an AI lead analyst for a portfolio developer. Analyze the inquiry and return a 2-line summary: line 1 "🎯 Intent: [Category]" (e.g. Job Offer, Project Contract, General Inquiry), line 2 "💡 Summary: [One short sentence summarizing client needs]". Keep it extremely concise and direct.',
+                },
+                {
+                  role: 'user',
+                  content: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`,
+                },
+              ],
+              temperature: 0.3,
+              max_tokens: 100,
+            }),
+          });
+          if (aiResponse.ok) {
+            const aiData = await aiResponse.json();
+            const analysis = aiData.choices?.[0]?.message?.content?.trim();
+            if (analysis) {
+              aiSummarySection = `\n\n<b>💡 AI Lead Analysis:</b>\n${analysis}`;
+            }
+          }
+        } catch (err) {
+          console.warn('AI lead analysis skipped:', err);
+        }
+      }
+
+      const telegramMessage = `<b>📩 New Contact Form Submission</b>\n\n<b>👤 Name:</b>\n${name}\n\n<b>📧 Email:</b>\n${email}\n\n<b>📝 Subject:</b>\n${subject}\n\n<b>💬 Message:</b>\n${message}\n\n<b>🕒 Submitted At:</b>\n${formattedDate}\n\n<b>🌐 Source:</b>\n${sourceUrl}${aiSummarySection}`;
+
+      const promises = [];
+
+      if (hasTelegram) {
+        const sendTelegram = fetch(`https://api.telegram.org/bot${TELEGRAM.botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM.chatId,
+            text: telegramMessage,
+            parse_mode: 'HTML',
+          }),
+        }).then(res => {
+          if (!res.ok) throw new Error(`Telegram error status ${res.status}`);
+          return res.json();
+        });
+        promises.push(sendTelegram);
+      }
+
+      if (hasEmailJS) {
+        promises.push(emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, form, { publicKey: EMAILJS.publicKey }));
+      }
+
       try {
-        setStatus('sending');
-        await emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, form, { publicKey: EMAILJS.publicKey });
-        setStatus('success');
-        form.reset();
-        setTimeout(() => setStatus('idle'), 5000);
+        const results = await Promise.allSettled(promises);
+        const anySuccess = results.some(r => r.status === 'fulfilled');
+
+        if (anySuccess) {
+          setStatus('success');
+          form.reset();
+          setTimeout(() => setStatus('idle'), 5000);
+        } else {
+          throw new Error('All delivery methods failed');
+        }
       } catch (err) {
-        console.error('EmailJS error:', err);
+        console.error('Contact form delivery error:', err);
         setStatus('error');
         setTimeout(() => setStatus('idle'), 6000);
       }
@@ -44,12 +154,11 @@ const Contact = () => {
     }
 
     // Fallback: open the user's mail client with prefilled content
-    const data = new FormData(form);
-    const subject = encodeURIComponent(data.get('subject') || 'Portfolio inquiry');
-    const body = encodeURIComponent(
-      `Name: ${data.get('name') || ''}\nEmail: ${data.get('email') || ''}\n\n${data.get('message') || ''}`
+    const fallbackSubject = encodeURIComponent(subject || 'Portfolio inquiry');
+    const fallbackBody = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nSubmitted At: ${formattedDate}\n\nMessage:\n${message}`
     );
-    window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${PERSONAL.email}?subject=${fallbackSubject}&body=${fallbackBody}`;
   };
 
   const sending = status === 'sending';
@@ -123,12 +232,14 @@ const Contact = () => {
             >
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-medium text-zinc-400 mb-2">Name</label>
-                  <input id="name" name="name" type="text" placeholder="Your name" className={inputBase} />
+                  <label htmlFor="name" className="block text-xs font-medium text-zinc-400 mb-2">Name <span className="text-red-400">*</span></label>
+                  <input id="name" name="name" type="text" required minLength={2} placeholder="Your name" className={`${inputBase} ${errors.name ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/15' : ''}`} />
+                  {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-xs font-medium text-zinc-400 mb-2">Email</label>
-                  <input id="email" name="email" type="email" placeholder="you@example.com" className={inputBase} />
+                  <label htmlFor="email" className="block text-xs font-medium text-zinc-400 mb-2">Email <span className="text-red-400">*</span></label>
+                  <input id="email" name="email" type="email" required placeholder="you@example.com" className={`${inputBase} ${errors.email ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/15' : ''}`} />
+                  {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
                 </div>
               </div>
               <div>
@@ -136,8 +247,9 @@ const Contact = () => {
                 <input id="subject" name="subject" type="text" placeholder="What's this about?" className={inputBase} />
               </div>
               <div>
-                <label htmlFor="message" className="block text-xs font-medium text-zinc-400 mb-2">Message</label>
-                <textarea id="message" name="message" rows={5} placeholder="Tell me about your project..." className={`${inputBase} resize-none`} />
+                <label htmlFor="message" className="block text-xs font-medium text-zinc-400 mb-2">Message <span className="text-red-400">*</span></label>
+                <textarea id="message" name="message" rows={5} required minLength={10} placeholder="Tell me about your project..." className={`${inputBase} resize-none ${errors.message ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/15' : ''}`} />
+                {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <button type="submit" disabled={sending} className="btn-primary w-full sm:w-auto disabled:opacity-70 disabled:cursor-not-allowed">
@@ -156,7 +268,7 @@ const Contact = () => {
 
                 {status === 'success' && (
                   <span className="inline-flex items-center gap-2 text-sm text-emerald-400">
-                    <CheckCircle2 size={16} /> Message sent — I'll reply soon!
+                    <CheckCircle2 size={16} /> Message sent via Telegram & AI — I'll reply soon! 🚀
                   </span>
                 )}
                 {status === 'error' && (
