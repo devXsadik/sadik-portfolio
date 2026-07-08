@@ -19,7 +19,7 @@ const floatingBadges = [
   { label: 'Next.js', className: 'bottom-8 -right-2 sm:bottom-10 sm:-right-10', delay: 0.9 },
 ];
 
-const Hero = () => {
+const Hero = ({ onOpenTerminal, onOpenResume }) => {
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-x-hidden pt-20 pb-16 sm:pt-24">
       <div className="absolute inset-0 grid-bg" />
@@ -71,10 +71,13 @@ const Hero = () => {
                   View My Work
                   <ArrowDown size={18} />
                 </a>
-                <a href="/resume.html" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                <button
+                  onClick={onOpenResume}
+                  className="btn-ghost cursor-pointer"
+                >
                   <FileText size={17} />
-                  Resume
-                </a>
+                  <span>Interactive Resume</span>
+                </button>
               </motion.div>
 
               <motion.div variants={item} className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
