@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import {
   ExternalLink, Github, ArrowUpRight, Star,
   UtensilsCrossed, Trophy, BookOpen, ShoppingCart,
-  Bot, Database, Map, X, Check, Copy, Terminal, Package, Layers, Sparkles,
+  Bot, Database, Map, X, Check, Copy, Terminal, Package, Layers, Sparkles, Search, Filter,
 } from 'lucide-react';
 import Reveal from './Reveal';
 
 const projects = [
   {
     title: 'TicketAnalyzer AI — Team Binary DIU',
+    category: 'AI & ML',
     featured: true,
     image: '/projects/ticket-analyzer.svg',
     description: 'AI-powered support ticket triage and analytics engine with automated priority classification, sentiment analysis, and intelligent resolution recommendations.',
@@ -27,6 +28,7 @@ const projects = [
   },
   {
     title: 'CricketHub-BD',
+    category: 'Full-Stack',
     featured: true,
     image: '/projects/crickethub.svg',
     description: 'Cricket information & community platform with real-time chat, match analytics, an admin dashboard, and JWT-secured APIs.',
@@ -45,6 +47,7 @@ const projects = [
   },
   {
     title: 'Dataset File Converter',
+    category: 'Data & Utilities',
     featured: false,
     image: '/projects/dataset-converter.svg',
     description: 'High-performance data utility tool for machine learning and data engineering workflows. Seamlessly converts between CSV, JSON, Excel, and SQL schemas with batch processing.',
@@ -63,6 +66,7 @@ const projects = [
   },
   {
     title: 'Interactive BD-Map — React Package',
+    category: 'NPM Packages',
     featured: false,
     image: '/projects/bd-map.svg',
     npmCommand: 'npm i bd-map-explorer',
@@ -82,6 +86,7 @@ const projects = [
   },
   {
     title: 'Boi Poka — Book Vibe',
+    category: 'Full-Stack',
     featured: false,
     image: '/projects/boipoka.svg',
     description: 'Online book discovery & community platform with advanced search, favourites, reviews, and a modern responsive UI.',
@@ -110,141 +115,147 @@ const ProjectModal = ({ project, onClose }) => {
     if (project.npmCommand) {
       navigator.clipboard.writeText(project.npmCommand);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-700/80 shadow-2xl flex flex-col"
+        className="relative w-full max-w-3xl max-h-[90vh] rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl flex flex-col overflow-hidden transition-all duration-300"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 z-30 w-10 h-10 rounded-full bg-zinc-900/90 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-all shadow-lg"
-          aria-label="Close modal"
-        >
-          <X size={20} />
-        </button>
-
-        <div className={`relative h-56 sm:h-72 w-full bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden shrink-0`}>
+        <div className={`relative h-56 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden shrink-0`}>
           {project.image && (
-            <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover opacity-90 z-0" />
+            <img
+              src={project.image}
+              alt={project.title}
+              className="absolute inset-0 w-full h-full object-cover opacity-90"
+            />
           )}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_20%,_rgba(9,9,11,0.85)_100%)] z-10" />
-          <div className="relative z-20 flex items-center gap-3 bg-zinc-900/90 border border-zinc-700/60 px-5 py-2.5 rounded-2xl backdrop-blur-md shadow-xl">
-            <Icon className="text-emerald-400 shrink-0" size={24} />
-            <span className="font-display font-bold text-base sm:text-lg text-white">{project.title}</span>
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent z-10" />
+          
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-zinc-900/80 border border-zinc-700/80 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+          >
+            <X size={20} />
+          </button>
+
+          <div className="absolute bottom-6 left-6 right-6 z-20 flex items-end justify-between">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-zinc-900/90 border border-zinc-700/80 backdrop-blur flex items-center justify-center shrink-0">
+                <Icon className="text-emerald-400" size={24} />
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-mono tracking-wider text-emerald-400 font-semibold block mb-0.5">
+                  {project.category || 'Architecture Showcase'}
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-tight">
+                  {project.title}
+                </h3>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 flex flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-zinc-100 flex items-center gap-2">
-                {project.title}
-              </h3>
-              <p className="text-zinc-400 text-sm sm:text-base mt-2 leading-relaxed">{project.description}</p>
-            </div>
-            {project.featured && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                <Star size={13} className="fill-emerald-400 text-emerald-400" /> Featured
-              </span>
-            )}
+        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 text-zinc-300 text-sm leading-relaxed scrollbar-thin">
+          <div>
+            <h4 className="font-display text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Project Overview</h4>
+            <p className="text-zinc-300 leading-relaxed">{project.description}</p>
           </div>
 
           {project.npmCommand && (
-            <div className="p-4 rounded-2xl bg-zinc-950 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-inner">
-              <div className="flex items-center gap-3 overflow-hidden">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                  <Terminal size={18} />
-                </div>
-                <div className="overflow-hidden">
-                  <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">Install NPM Package</span>
-                  <code className="text-sm sm:text-base font-mono text-emerald-300 font-bold break-all">{project.npmCommand}</code>
-                </div>
+            <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 to-zinc-900/90 border border-emerald-500/30 space-y-2">
+              <div className="flex items-center justify-between text-xs text-emerald-300 font-mono">
+                <span className="flex items-center gap-1.5 font-bold">
+                  <Terminal size={14} className="text-emerald-400" />
+                  Official NPM Installation Command
+                </span>
+                <span className="text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Zero Dependencies</span>
               </div>
-              <button
+              <div
                 onClick={handleCopy}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition-all shrink-0"
+                className="flex items-center justify-between p-3 rounded-lg bg-black border border-zinc-800 hover:border-emerald-500/50 cursor-pointer transition-colors group/cmd font-mono text-xs text-emerald-300 select-all"
               >
-                {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
-                {copied ? 'Copied to Clipboard!' : 'Copy Command'}
-              </button>
-            </div>
-          )}
-
-          {project.details && (
-            <div className="flex flex-col gap-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                <Sparkles size={14} className="text-emerald-400" /> Key Features &amp; Architecture
-              </h4>
-              <div className="grid grid-cols-1 gap-3">
-                {project.details.map((item, idx) => {
-                  const [heading, ...rest] = item.split(':');
-                  const desc = rest.join(':');
-                  return (
-                    <div key={idx} className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-start gap-3.5">
-                      <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                      <div className="text-sm text-zinc-300 leading-relaxed">
-                        {desc ? (
-                          <>
-                            <strong className="text-zinc-100 font-semibold">{heading}:</strong>{desc}
-                          </>
-                        ) : (
-                          item
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+                <span>{project.npmCommand}</span>
+                <button className="flex items-center gap-1.5 text-[11px] font-sans text-zinc-400 group-hover/cmd:text-emerald-400 transition-colors shrink-0">
+                  {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                  <span>{copied ? 'Copied to Clipboard!' : 'Copy Command'}</span>
+                </button>
               </div>
             </div>
           )}
 
-          <div className="flex flex-col gap-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-              <Layers size={14} className="text-emerald-400" /> Technologies Used
+          <div>
+            <h4 className="font-display text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">Key Architectural & Engineering Highlights</h4>
+            <div className="grid grid-cols-1 gap-3">
+              {project.details?.map((detail, idx) => {
+                const [header, body] = detail.includes(':') ? detail.split(':') : [null, detail];
+                return (
+                  <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/80 text-xs sm:text-sm">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                    <div>
+                      {header ? (
+                        <>
+                          <strong className="text-zinc-100 font-semibold">{header}:</strong>
+                          <span className="text-zinc-400">{body}</span>
+                        </>
+                      ) : (
+                        <span className="text-zinc-300">{detail}</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-display text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3 flex items-center gap-1.5">
+              <Layers size={14} className="text-emerald-400" /> Technologies & Tools Employed
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.tech.map((t) => (
-                <span key={t} className="px-3 py-1.5 rounded-xl bg-zinc-800/80 border border-zinc-700 text-xs font-semibold text-zinc-200">
+                <span key={t} className="chip bg-zinc-900 border-zinc-700 text-zinc-200 text-xs font-medium px-3 py-1.5">
                   {t}
                 </span>
               ))}
             </div>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-zinc-800">
-            <div className="flex items-center gap-3 w-full sm:w-auto">
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all"
-                >
-                  {project.npmCommand ? <Package size={17} /> : <ExternalLink size={17} />}
-                  {project.npmCommand ? 'View on NPM Registry' : 'Launch Live Demo'}
-                </a>
-              )}
+        <div className="p-6 bg-zinc-900 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
+            {project.live && (
               <a
-                href={project.github}
+                href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-sm transition-all"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all"
               >
-                <Github size={17} /> Source Code
+                {project.npmCommand ? <Package size={17} /> : <ExternalLink size={17} />}
+                {project.npmCommand ? 'View on NPM Registry' : 'Launch Live Demo'}
               </a>
-            </div>
-            <button
-              onClick={onClose}
-              className="w-full sm:w-auto px-5 py-3 rounded-xl border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 text-sm font-medium transition-colors text-center"
+            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-sm transition-all"
             >
-              Close Details
-            </button>
+              <Github size={17} /> Source Code
+            </a>
           </div>
+          <button
+            onClick={onClose}
+            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 text-sm font-medium transition-colors text-center"
+          >
+            Close Details
+          </button>
         </div>
       </div>
     </div>
@@ -283,10 +294,15 @@ const FeaturedCard = ({ project, onSelect }) => {
 
       <div className="flex-1 p-7 flex flex-col">
         <div className="flex items-start justify-between mb-3">
-          <h3 className="font-display text-xl font-semibold text-zinc-100 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-            {project.title}
-            <ArrowUpRight size={18} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
-          </h3>
+          <div>
+            <span className="text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
+              {project.category}
+            </span>
+            <h3 className="font-display text-xl font-semibold text-zinc-100 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              {project.title}
+              <ArrowUpRight size={18} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
+            </h3>
+          </div>
           <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">
             <Star size={11} className="fill-emerald-400 text-emerald-400" /> Featured
           </span>
@@ -354,6 +370,9 @@ const CompactCard = ({ project, onSelect }) => {
       </div>
 
       <div className="p-6 flex flex-col flex-1">
+        <span className="text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
+          {project.category}
+        </span>
         <h3 className="font-display text-lg font-semibold text-zinc-100 mb-2 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
           {project.title}
           <ArrowUpRight size={16} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
@@ -401,8 +420,22 @@ const CompactCard = ({ project, onSelect }) => {
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
-  const featured = projects.filter((p) => p.featured);
-  const compact = projects.filter((p) => !p.featured);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const categories = ['All', 'AI & ML', 'Full-Stack', 'Data & Utilities', 'NPM Packages'];
+
+  const filteredProjects = projects.filter((p) => {
+    const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+    const matchesSearch = searchQuery === '' || 
+      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.tech.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesCategory && matchesSearch;
+  });
+
+  const featured = filteredProjects.filter((p) => p.featured);
+  const compact = filteredProjects.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="py-28 relative overflow-hidden bg-zinc-950">
@@ -416,7 +449,7 @@ const Projects = () => {
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <span className="text-emerald-400 font-mono text-sm tracking-wider uppercase block mb-3">
                 // Portfolio Showcase & Packages
@@ -425,29 +458,96 @@ const Projects = () => {
                 Featured Work &amp; Packages
               </h2>
             </div>
-            <p className="text-zinc-400 text-sm max-w-sm">
+            <p className="text-zinc-400 text-sm max-w-sm leading-relaxed">
               Click on any project card to view comprehensive architectural details, key features, and package installation commands.
             </p>
           </div>
         </Reveal>
 
-        {/* Featured projects */}
-        <div className="grid grid-cols-1 gap-6 mb-8">
-          {featured.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.1}>
-              <FeaturedCard project={p} onSelect={setSelectedProject} />
-            </Reveal>
-          ))}
-        </div>
+        {/* Search Bar & Category Filter Pills */}
+        <Reveal delay={0.05}>
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-12 p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 backdrop-blur">
+            {/* Category Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+              {categories.map((cat) => {
+                const count = cat === 'All' ? projects.length : projects.filter(p => p.category === cat).length;
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20'
+                        : 'bg-zinc-800/80 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-700/60'
+                    }`}
+                  >
+                    <span>{cat}</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-black/20 text-white' : 'bg-zinc-900 text-zinc-400'}`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Compact projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {compact.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.1}>
-              <CompactCard project={p} onSelect={setSelectedProject} />
-            </Reveal>
-          ))}
-        </div>
+            {/* Search Input */}
+            <div className="relative min-w-[260px] md:w-72">
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search tech e.g. Python, Socket..."
+                className="w-full bg-zinc-950/80 border border-zinc-800 focus:border-emerald-500/50 rounded-xl pl-9 pr-4 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition-all"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          </div>
+        </Reveal>
+
+        {filteredProjects.length === 0 ? (
+          <div className="py-20 text-center rounded-2xl bg-zinc-900/30 border border-zinc-800">
+            <p className="text-zinc-400 font-display text-lg mb-2">No projects match your search criteria.</p>
+            <button
+              onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
+              className="text-xs text-emerald-400 hover:underline font-mono"
+            >
+              Reset filters &amp; show all ({projects.length}) projects ➔
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* Featured projects */}
+            {featured.length > 0 && (
+              <div className="grid grid-cols-1 gap-6 mb-8">
+                {featured.map((p, i) => (
+                  <Reveal key={p.title} delay={i * 0.1}>
+                    <FeaturedCard project={p} onSelect={setSelectedProject} />
+                  </Reveal>
+                ))}
+              </div>
+            )}
+
+            {/* Compact projects */}
+            {compact.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                {compact.map((p, i) => (
+                  <Reveal key={p.title} delay={i * 0.1}>
+                    <CompactCard project={p} onSelect={setSelectedProject} />
+                  </Reveal>
+                ))}
+              </div>
+            )}
+          </>
+        )}
 
         <Reveal delay={0.1}>
           <div className="mt-12 text-center">
