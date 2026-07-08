@@ -1,7 +1,10 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ErrorBoundary from './components/ErrorBoundary';
+import TerminalModal from './components/TerminalModal';
+import ResumeModal from './components/ResumeModal';
+import CommandPalette from './components/CommandPalette';
 
 // Lazy-load below-the-fold sections for faster initial paint
 const About = lazy(() => import('./components/About'));
@@ -25,12 +28,34 @@ const SectionFallback = () => (
 );
 
 export default function App() {
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <ErrorBoundary>
       <div className="relative overflow-x-hidden">
-        <Navbar />
+        <Navbar
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenCommand={() => setIsCommandOpen(true)}
+        />
         <main>
-          <Hero />
+          <Hero
+            onOpenTerminal={() => setIsTerminalOpen(true)}
+            onOpenResume={() => setIsResumeOpen(true)}
+          />
           <Suspense fallback={<SectionFallback />}>
             <About />
             <Skills />
@@ -44,6 +69,15 @@ export default function App() {
           <Chatbot />
           <Footer />
         </Suspense>
+
+        <TerminalModal isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
+        <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+        <CommandPalette
+          isOpen={isCommandOpen}
+          onClose={() => setIsCommandOpen(false)}
+          onOpenTerminal={() => { setIsCommandOpen(false); setIsTerminalOpen(true); }}
+          onOpenResume={() => { setIsCommandOpen(false); setIsResumeOpen(true); }}
+        />
       </div>
     </ErrorBoundary>
   );
