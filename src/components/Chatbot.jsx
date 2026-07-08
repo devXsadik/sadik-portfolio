@@ -12,7 +12,7 @@ Your ONLY goal is to answer questions about Sadik's background, skills, educatio
 - Location: Dhaka, Bangladesh (UTC+6)
 - Education: B.Sc. in Computer Science & Engineering (CSE) undergraduate at Daffodil International University (DIU).
 - Email: ${PERSONAL.email}
-- GitHub: https://github.com/sadikworkbd5622 (@sadikworkbd5622)
+- GitHub: https://github.com/devXsadik (@devXsadik)
 - LinkedIn: https://www.linkedin.com/in/hanjala-habib-sadik-644680346/
 
 ### Technical Skills & Stack:
@@ -22,25 +22,30 @@ Your ONLY goal is to answer questions about Sadik's background, skills, educatio
 - Other & AI: Python, Machine Learning basics, Google GenAI / Gemini API integration, EmailJS.
 
 ### Featured Projects:
-1. MessPRO — Meal Management System:
-   - Tech: React 19, Firebase, Tailwind CSS, EmailJS, Google GenAI.
-   - Highlights: Full-stack mess/meal tracking, AI-powered meal suggestions using Google GenAI, real-time Firestore synchronization, email notifications.
-   - Live: https://meal-management-3a66d.web.app/ | GitHub: https://github.com/sadikworkbd5622/meal-management-system
+1. TicketAnalyzer AI — Team Binary DIU:
+   - Tech: Python, FastAPI, Google GenAI, React, Tailwind CSS.
+   - Highlights: AI-powered support ticket triage engine with automated priority classification, sentiment analysis, and intelligent resolution recommendations.
+   - Live: https://team-binary-diu-ticket-analyzer.vercel.app | GitHub: https://github.com/devXsadik/TeamBinaryDIU-TicketAnalyzer
 
 2. CricketHub-BD:
    - Tech: React 19, Express, MongoDB, Socket.io, JWT.
    - Highlights: Cricket community & stats platform, real-time live chat using Socket.io, match analytics, JWT-secured REST APIs, admin dashboard.
-   - Live: https://crickethub-bd.vercel.app | GitHub: https://github.com/sadikworkbd5622/crickethub-bd
+   - Live: https://crickethub-bd.vercel.app | GitHub: https://github.com/devXsadik/crickethub-bd
 
-3. Boi Poka — Book Vibe:
+3. Dataset File Converter:
+   - Tech: Python, Pandas, Node.js, REST API, Batch Engine.
+   - Highlights: High-performance data utility for machine learning and data engineering. Seamlessly converts between CSV, JSON, Excel, and SQL schemas with batch processing.
+   - Live: https://dataforge-binary.vercel.app | GitHub: https://github.com/devXsadik/dataset-file-convertor
+
+4. Interactive BD-Map (bd-map-explorer NPM Package):
+   - Tech: React Package, NPM Registry, JavaScript, GeoJSON / SVG, Tailwind CSS.
+   - Highlights: Official published NPM package (bd-map-explorer) & interactive geographical mapping tool of Bangladesh featuring division boundaries, 64-district exploration, tourist spots, and zero external GIS dependencies.
+   - NPM / Live: https://www.npmjs.com/package/bd-map-explorer | GitHub: https://github.com/devXsadik/Bd-map
+
+5. Boi Poka — Book Vibe:
    - Tech: React 18, Firebase, Tailwind CSS, DaisyUI.
    - Highlights: Online book discovery platform, advanced search and filtering, reviews & ratings system, favorites management.
-   - Live: https://boipokabd2026.vercel.app | GitHub: https://github.com/sadikworkbd5622/boipokabd2026
-
-4. E-commerce Client:
-   - Tech: React 18, Vite, Tailwind CSS.
-   - Highlights: Complete frontend e-commerce workflow with shopping cart system, user authentication, product listings, order management.
-   - GitHub: https://github.com/cpcdiu/ecommerce-client
+   - Live: https://boipokabd2026.vercel.app | GitHub: https://github.com/devXsadik/boipokabd2026
 
 ### Why Work With Sadik:
 - Full-Stack Ownership: End-to-end expertise from UI/UX design to backend REST APIs and database modeling.
