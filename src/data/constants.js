@@ -14,7 +14,7 @@ export const PERSONAL = {
 
 // ─── Social Links ───────────────────────────────────────
 export const SOCIALS = [
-  { Icon: Github, href: 'https://github.com/sadikworkbd5622', label: 'GitHub', handle: '@sadikworkbd5622' },
+  { Icon: Github, href: 'https://github.com/devXsadik', label: 'GitHub', handle: '@devXsadik' },
   { Icon: Linkedin, href: 'https://www.linkedin.com/in/hanjala-habib-sadik-644680346/', label: 'LinkedIn', handle: '/in/hanjala-habib-sadik' },
   { Icon: Mail, href: `mailto:Sadik.work.bd@gmail.com`, label: 'Email', handle: 'Sadik.work.bd@gmail.com' },
 ];
