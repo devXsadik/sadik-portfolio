@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { motion, useScroll, useSpring } from 'motion/react';
-
-const navLinks = [
-  { label: 'Home', href: '#hero', id: 'hero' },
-  { label: 'About', href: '#about', id: 'about' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Journey', href: '#experience', id: 'experience' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
-];
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
+import { NAV_LINKS } from '../data/constants';
+import { useTheme } from '../hooks/useTheme';
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('hero');
+  const { theme, toggle: toggleTheme, isDark } = useTheme();
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
@@ -26,7 +20,7 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const sections = navLinks
+    const sections = NAV_LINKS
       .map((l) => document.getElementById(l.id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -63,7 +57,7 @@ const Navbar = () => {
           </a>
 
           <div className="hidden lg:flex items-center gap-1 rounded-full border border-zinc-800/70 bg-zinc-900/40 backdrop-blur px-1.5 py-1.5">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -92,6 +86,13 @@ const Navbar = () => {
             >
               Resume
             </a>
+            <button
+              onClick={toggleTheme}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              className="grid place-items-center w-9 h-9 rounded-full border border-zinc-800 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200 cursor-pointer"
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <a
               href="#contact"
               className="inline-flex text-sm font-semibold px-5 py-2 rounded-full bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-all duration-200 cursor-pointer shadow-[0_8px_24px_-8px_rgba(34,197,94,0.6)]"
@@ -109,42 +110,57 @@ const Navbar = () => {
           </button>
         </div>
 
-        {open && (
-          <div className="lg:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-xl">
-            <div className="px-6 py-4 flex flex-col gap-1">
-              {navLinks.map((link) => (
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-xl overflow-hidden"
+            >
+              <div className="px-6 py-4 flex flex-col gap-1">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={`text-sm font-medium px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
+                      active === link.id
+                        ? 'text-emerald-300 bg-emerald-500/10'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
                 <a
-                  key={link.href}
-                  href={link.href}
+                  href="/resume.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className={`text-sm font-medium px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
-                    active === link.id
-                      ? 'text-emerald-300 bg-emerald-500/10'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
-                  }`}
+                  className="mt-2 text-sm font-medium px-3 py-2.5 rounded-lg border border-zinc-800 text-zinc-300 text-center cursor-pointer"
                 >
-                  {link.label}
+                  Resume
                 </a>
-              ))}
-              <a
-                href="/resume.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="mt-2 text-sm font-medium px-3 py-2.5 rounded-lg border border-zinc-800 text-zinc-300 text-center cursor-pointer"
-              >
-                Resume
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="text-sm font-semibold px-3 py-2.5 rounded-lg bg-emerald-500 text-zinc-950 text-center cursor-pointer"
-              >
-                Hire Me
-              </a>
-            </div>
-          </div>
-        )}
+                <button
+                  onClick={toggleTheme}
+                  className="text-sm font-medium px-3 py-2.5 rounded-lg border border-zinc-800 text-zinc-300 text-center cursor-pointer flex items-center justify-center gap-2"
+                >
+                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
+                  {isDark ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <a
+                  href="#contact"
+                  onClick={() => setOpen(false)}
+                  className="text-sm font-semibold px-3 py-2.5 rounded-lg bg-emerald-500 text-zinc-950 text-center cursor-pointer"
+                >
+                  Hire Me
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </>
   );
