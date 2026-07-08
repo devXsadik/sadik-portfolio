@@ -14,6 +14,8 @@ const projects = [
     github: 'https://github.com/sadikworkbd5622/meal-management-system',
     live: 'https://meal-management-3a66d.web.app/',
     icon: UtensilsCrossed,
+    gradient: 'from-emerald-500/20 via-teal-500/10 to-cyan-500/20',
+    highlights: ['AI meal suggestions', 'Real-time Firestore sync', 'Email notifications'],
   },
   {
     title: 'CricketHub-BD',
@@ -23,6 +25,8 @@ const projects = [
     github: 'https://github.com/sadikworkbd5622/crickethub-bd',
     live: 'https://crickethub-bd.vercel.app',
     icon: Trophy,
+    gradient: 'from-amber-500/20 via-orange-500/10 to-red-500/20',
+    highlights: ['Real-time chat via Socket.io', 'JWT-secured REST APIs', 'Admin dashboard'],
   },
   {
     title: 'Boi Poka — Book Vibe',
@@ -32,6 +36,8 @@ const projects = [
     github: 'https://github.com/sadikworkbd5622/boipokabd2026',
     live: 'https://boipokabd2026.vercel.app',
     icon: BookOpen,
+    gradient: 'from-violet-500/20 via-purple-500/10 to-fuchsia-500/20',
+    highlights: ['Advanced search & filtering', 'Reviews & ratings system'],
   },
   {
     title: 'E-commerce',
@@ -41,63 +47,135 @@ const projects = [
     github: 'https://github.com/cpcdiu/ecommerce-client',
     live: null,
     icon: ShoppingCart,
+    gradient: 'from-sky-500/20 via-blue-500/10 to-indigo-500/20',
+    highlights: ['Shopping cart system', 'Auth & order management'],
   },
 ];
 
-const ProjectCard = ({ project }) => {
+const FeaturedCard = ({ project }) => {
   const Icon = project.icon;
   return (
-    <div className="glow-card group relative h-full overflow-hidden rounded-2xl bg-zinc-900/50 border border-zinc-800 p-7 flex flex-col">
-      <div className="pointer-events-none absolute -right-16 -top-16 w-40 h-40 rounded-full bg-emerald-500/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      <div className="flex items-start justify-between mb-5">
-        <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-          <Icon className="text-emerald-400" size={22} />
+    <div className="glow-card group relative overflow-hidden rounded-2xl bg-zinc-900/50 border border-zinc-800 flex flex-col md:flex-row">
+      {/* Visual preview area */}
+      <div className={`relative w-full md:w-2/5 min-h-[200px] md:min-h-0 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_30%,_rgba(9,9,11,0.6)_100%)]" />
+        <div className="relative z-10 flex flex-col items-center gap-4 p-8">
+          <div className="w-16 h-16 rounded-2xl bg-zinc-900/80 border border-zinc-700/50 backdrop-blur flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+            <Icon className="text-emerald-400" size={28} />
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {project.highlights.map((h) => (
+              <span key={h} className="text-[10px] font-medium px-2 py-1 rounded-md bg-zinc-900/80 backdrop-blur text-zinc-300 border border-zinc-700/50">
+                {h}
+              </span>
+            ))}
+          </div>
         </div>
-        {project.featured && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+        {/* Decorative grid */}
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }} />
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 p-7 flex flex-col">
+        <div className="flex items-start justify-between mb-3">
+          <h3 className="font-display text-xl font-semibold text-zinc-100 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+            {project.title}
+            <ArrowUpRight size={18} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
+          </h3>
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">
             <Star size={11} className="fill-emerald-400 text-emerald-400" /> Featured
           </span>
-        )}
-      </div>
+        </div>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
 
-      <h3 className="font-display text-xl font-semibold text-zinc-100 mb-3 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-        {project.title}
-        <ArrowUpRight size={18} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
-      </h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-1">{project.description}</p>
+        <div className="flex flex-wrap gap-2 mb-5">
+          {project.tech.map((t) => (
+            <span key={t} className="chip">{t}</span>
+          ))}
+        </div>
 
-      <div className="flex flex-wrap gap-2 mb-6">
-        {project.tech.map((t) => (
-          <span key={t} className="chip">{t}</span>
-        ))}
-      </div>
-
-      <div className="flex items-center gap-4 pt-4 border-t border-zinc-800/80">
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
-        >
-          <Github size={16} /> Code
-        </a>
-        {project.live && (
+        <div className="flex items-center gap-4 pt-4 border-t border-zinc-800/80">
           <a
-            href={project.live}
+            href={project.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
           >
-            <ExternalLink size={16} /> Live Demo
+            <Github size={16} /> Code
           </a>
-        )}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
+            >
+              <ExternalLink size={16} /> Live Demo
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const CompactCard = ({ project }) => {
+  const Icon = project.icon;
+  return (
+    <div className="glow-card group relative h-full overflow-hidden rounded-2xl bg-zinc-900/50 border border-zinc-800 flex flex-col">
+      {/* Compact visual header */}
+      <div className={`relative h-32 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_30%,_rgba(9,9,11,0.6)_100%)]" />
+        <div className="relative z-10 w-12 h-12 rounded-xl bg-zinc-900/80 border border-zinc-700/50 backdrop-blur flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+          <Icon className="text-emerald-400" size={22} />
+        </div>
+      </div>
+
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="font-display text-lg font-semibold text-zinc-100 mb-2 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+          {project.title}
+          <ArrowUpRight size={16} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-400 shrink-0" />
+        </h3>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
+
+        <div className="flex flex-wrap gap-2 mb-5">
+          {project.tech.map((t) => (
+            <span key={t} className="chip">{t}</span>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4 pt-4 border-t border-zinc-800/80">
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
+          >
+            <Github size={16} /> Code
+          </a>
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
+            >
+              <ExternalLink size={16} /> Live Demo
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
 };
 
 const Projects = () => {
+  const featured = projects.filter(p => p.featured);
+  const other = projects.filter(p => !p.featured);
+
   return (
     <section id="projects" className="section-padding relative">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(34,197,94,0.04)_0%,_transparent_60%)]" />
@@ -118,10 +196,20 @@ const Projects = () => {
           </p>
         </Reveal>
 
+        {/* Featured projects — full-width cards with visual preview */}
+        <div className="space-y-6 mb-8">
+          {featured.map((project, i) => (
+            <Reveal key={project.title} delay={i * 0.1}>
+              <FeaturedCard project={project} />
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Other projects — compact grid */}
         <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
+          {other.map((project, i) => (
             <Reveal key={project.title} delay={(i % 2) * 0.1}>
-              <ProjectCard project={project} />
+              <CompactCard project={project} />
             </Reveal>
           ))}
         </div>
