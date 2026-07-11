@@ -438,7 +438,7 @@ const Projects = () => {
   const compact = filteredProjects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-28 relative overflow-hidden bg-zinc-950">
+    <section id="projects" className="pt-24 pb-12 md:pt-32 md:pb-14 relative overflow-hidden bg-zinc-950">
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div
         className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full blur-[160px] pointer-events-none"
@@ -550,7 +550,7 @@ const Projects = () => {
         )}
 
         <Reveal delay={0.1}>
-          <div className="mt-12 text-center">
+          <div className="mt-6 text-center">
             <a
               href="https://github.com/devXsadik?tab=repositories"
               target="_blank"
@@ -571,3 +571,4 @@ const Projects = () => {
 };
 
 export default Projects;
+
