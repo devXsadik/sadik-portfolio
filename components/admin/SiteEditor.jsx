@@ -99,7 +99,7 @@ export default function SiteEditor() {
 
           <Section id="hero" title="Intro" desc="The first thing visitors read.">
             <Text label="Small line above the headline" value={hero.eyebrow} onChange={field('hero', 'eyebrow')} />
-            <TextArea label="Headline" hint={EMPHASIS_HINT} rows={2} value={hero.headline} onChange={field('hero', 'headline')} />
+            <TextArea label="Headline" rows={2} value={hero.headline} onChange={field('hero', 'headline')} />
             <TextArea label="Introduction" rows={3} value={hero.intro} onChange={field('hero', 'intro')} />
             <Tags label="Words spelled by the code wall" hint="Short words work best" value={hero.words} onChange={field('hero', 'words')} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -251,6 +251,20 @@ export default function SiteEditor() {
 
           <Section id="cv" title="CV" desc="The CV file itself is under Profile.">
             <Tags label="Projects on the CV preview" hint="Project slugs, e.g. sobuj-bd" value={cv.projects} onChange={field('cv', 'projects')} />
+            <Repeater
+              label="Education"
+              items={cv.education || []}
+              onChange={field('cv', 'education')}
+              blank={{ title: '', org: '', period: '' }}
+              itemLabel={(x) => x.title}
+              render={(x, set) => (
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Text label="Degree" value={x.title} onChange={(v) => set({ title: v })} />
+                  <Text label="School" value={x.org} onChange={(v) => set({ org: v })} />
+                  <Text label="When" value={x.period} onChange={(v) => set({ period: v })} />
+                </div>
+              )}
+            />
           </Section>
 
           <Section id="blog" title="Blog" desc="The blog page, and the blog section on the homepage. Write posts under Blog posts.">
@@ -313,6 +327,20 @@ export default function SiteEditor() {
                 <div className="grid gap-3 sm:grid-cols-[1fr_2fr]">
                   <Text label="Topic" value={t.label} onChange={(v) => set({ label: v })} />
                   <Text label="Hint in the message box" value={t.placeholder} onChange={(v) => set({ placeholder: v })} />
+                </div>
+              )}
+            />
+            <Text label="Title above the steps" value={contact.stepsTitle} onChange={field('contact', 'stepsTitle')} />
+            <Repeater
+              label="Steps"
+              items={contact.steps || []}
+              onChange={field('contact', 'steps')}
+              blank={{ title: '', text: '' }}
+              itemLabel={(s) => s.title}
+              render={(s, set) => (
+                <div className="grid gap-3 sm:grid-cols-[1fr_2fr]">
+                  <Text label="Title" value={s.title} onChange={(v) => set({ title: v })} />
+                  <Text label="Text" value={s.text} onChange={(v) => set({ text: v })} />
                 </div>
               )}
             />

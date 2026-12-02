@@ -1,5 +1,6 @@
 'use client';
 import { useId, useState } from 'react';
+import ContactSteps from './ContactSteps';
 import LocalTime from './LocalTime';
 import { FadeUp, RiseText } from './motion';
 import { splitEmphasis } from '@/lib/markdown';
@@ -31,6 +32,7 @@ const link = 'underline decoration-muted/50 decoration-1 underline-offset-4 tran
 
 export default function Contact({ contact, profile, socials = [] }) {
   const topics = (contact.topics || []).filter((t) => t.label);
+  const steps = (contact.steps || []).filter((s) => s.title);
   const links = socials.filter((s) => s.label && s.url && !/^mailto:/i.test(s.url));
   const group = useId();
   const [pick, setPick] = useState(0);
@@ -80,7 +82,8 @@ export default function Contact({ contact, profile, socials = [] }) {
 
   return (
     <section id="contact" className="border-t border-line bg-raised">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <h2 className="display text-balance text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]">
             <RiseText parts={splitEmphasis(contact.heading).map((p) => ({ text: p.text }))} />
@@ -157,6 +160,8 @@ export default function Contact({ contact, profile, socials = [] }) {
             </form>
           )}
         </div>
+      </div>
+      {steps.length > 0 && <ContactSteps title={contact.stepsTitle} steps={steps} />}
       </div>
     </section>
   );

@@ -18,16 +18,16 @@ function Metric({ m }) {
     return () => run.stop();
   }, [inView, reduce, m]);
   return (
-    <div className="flex flex-col-reverse justify-end bg-bg p-5 md:p-7">
-      <dt className="mt-1 text-sm text-muted">{m.label}</dt>
-      <dd ref={ref} className="display whitespace-nowrap text-[clamp(1.6rem,3vw,2.6rem)] leading-none tabular-nums">{format(m, m.value)}</dd>
+    <div className="flex flex-col-reverse justify-end border-t border-line pt-5">
+      <dt className="mt-2.5 max-w-[14rem] text-muted">{m.label}</dt>
+      <dd ref={ref} className="display whitespace-nowrap text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none tabular-nums">{format(m, m.value)}</dd>
     </div>
   );
 }
 
 export default function Metrics({ metrics }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-10 lg:grid-cols-4">
       {metrics.map((m) => <Metric key={m.label} m={m} />)}
     </dl>
   );

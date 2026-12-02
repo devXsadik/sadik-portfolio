@@ -1,95 +1,98 @@
-'use client';
-import { useRef } from 'react';
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import Magnetic from './Magnetic';
-import { EASE, FadeUp, RiseText } from './motion';
+import Link from 'next/link';
+import { FadeUp, Rule, RiseText } from './motion';
 import { splitEmphasis } from '@/lib/markdown';
+import { isExternal, safeUrl } from '@/lib/site-defaults';
 
-// A sheet of paper set from the site's own data that tilts with the cursor.
-// The real document is the PDF behind the buttons.
-export default function CvPreview({ section, profile, experience, skills, credentials, projects }) {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const show = useInView(ref, { once: true, amount: 0.2 }) || reduce;
-  const rx = useSpring(useMotionValue(0), { stiffness: 140, damping: 18 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 140, damping: 18 });
+function Block({ title, children }) {
+  return (
+    <div>
+      <Rule />
+      <FadeUp y={12} className="grid gap-x-8 gap-y-4 py-7 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+        <h3 className="font-semibold">{title}</h3>
+        {children}
+      </FadeUp>
+    </div>
+  );
+}
+
+// Title and place on the left, dates lined up on the right.
+function Entries({ items }) {
+  return (
+    <ul className="space-y-5">
+      {items.map((x, i) => (
+        <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-6">
+          <span className="min-w-0">
+            <span className="block font-medium">{x.title}</span>
+            <span className="block text-muted">{x.org}</span>
+          </span>
+          <span className="shrink-0 text-sm tabular-nums text-muted">{x.period}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The CV at a glance, as real text. The full document is the PDF.
+export default function CvPreview({ section, profile, experience = [], education = [], skills = [], credentials = [], languages = [], projects = [], fileInfo }) {
   if (!profile.resumeUrl) return null;
-
-  const tilt = (e) => {
-    if (reduce || e.pointerType !== 'mouse') return;
-    const b = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - b.left) / b.width - 0.5) * 14);
-    rx.set(-((e.clientY - b.top) / b.height - 0.5) * 10);
-  };
-  const flat = () => { rx.set(0); ry.set(0); };
-  const line = (i) => ({
-    initial: reduce ? false : { opacity: 0, x: -14 },
-    animate: show ? { opacity: 1, x: 0 } : undefined,
-    transition: { duration: 0.5, ease: EASE, delay: 0.35 + i * 0.09 },
-  });
-  const blocks = [
-    ['Experience', experience.filter((x) => x.job).map((x) => [x.title, `${x.org}, ${x.period}`])],
-    ['Projects', projects.map((p) => [p.title, (p.tech || []).slice(0, 4).join(', ')])],
-    ['Training and leadership', credentials.map((c) => [c.title, c.org])],
-  ].filter(([, rows]) => rows.length);
-  let n = 0;
+  const url = safeUrl(profile.resumeUrl);
+  const jobs = experience.filter((x) => x.job);
+  const schools = education.filter((x) => x.title);
+  const training = credentials.filter((x) => x.title);
+  const groups = skills.filter((g) => g.group && g.items?.length);
 
   return (
-    <section id="cv" className="relative overflow-hidden border-y border-line bg-raised">
-      <span aria-hidden className="dots absolute inset-0 text-accent opacity-15" />
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1]">
-            <RiseText parts={splitEmphasis(section.heading)} />
-          </h2>
-          <FadeUp className="mt-6 max-w-md leading-relaxed text-soft md:text-lg">
-            {section.text}
-          </FadeUp>
-          <FadeUp delay={0.1} className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic strength={0.2}>
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-lg bg-accent px-6 font-medium text-accent-ink transition-opacity hover:opacity-85">Open the PDF</a>
-            </Magnetic>
-            <a href={profile.resumeUrl} download className="inline-flex h-12 items-center rounded-lg border border-line bg-bg px-6 font-medium transition-colors hover:border-fg">Download</a>
-          </FadeUp>
+    <section id="cv" className="border-y border-line bg-raised">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="display text-balance text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]">
+              <RiseText parts={splitEmphasis(section.heading).map((p) => ({ text: p.text }))} />
+            </h2>
+            {section.text && <p className="mt-5 max-w-sm leading-relaxed text-soft md:text-lg">{section.text}</p>}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={url} {...(isExternal(url) ? { target: '_blank', rel: 'noopener noreferrer' } : { download: true })} className="inline-flex h-12 items-center rounded-md bg-accent px-6 font-medium text-accent-ink transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98]">
+                Download CV
+              </a>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium underline decoration-muted/50 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
+                Open in browser
+              </a>
+            </div>
+            {fileInfo && <p className="mt-3 text-sm text-muted">{fileInfo}</p>}
+          </div>
         </div>
 
-        <div ref={ref} className="[perspective:1400px] lg:col-span-7" onPointerMove={tilt} onPointerLeave={flat}>
-          <motion.div
-            aria-hidden
-            className="relative mx-auto max-w-[34rem]"
-            style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
-            initial={reduce ? false : { opacity: 0, y: 80 }}
-            animate={show ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 1, ease: EASE }}
-          >
-            <motion.span
-              className="absolute inset-0 rounded-xl border border-line bg-bg"
-              initial={reduce ? false : { rotate: 0 }}
-              animate={show ? { rotate: 4 } : undefined}
-              transition={{ duration: 1, ease: EASE, delay: 0.3 }}
-            />
-            <div className="relative overflow-hidden rounded-xl border border-line bg-bg p-6 shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)] md:p-10">
-              <div className="border-b-2 border-accent pb-4">
-                <p className="display text-2xl md:text-3xl">{profile.name}</p>
-                <p className="mt-1 text-sm text-muted">{profile.role}, {profile.location}</p>
-              </div>
-              {blocks.map(([title, rows]) => (
-                <div key={title} className="mt-5">
-                  <motion.p className="text-sm font-semibold text-accent" {...line(n++)}>{title}</motion.p>
-                  {rows.map(([a, b]) => (
-                    <motion.p key={a} className="mt-1.5 grid grid-cols-1 gap-x-4 text-sm sm:grid-cols-[auto_minmax(0,1fr)]" {...line(n++)}>
-                      <span className="font-medium">{a}</span>
-                      <span className="truncate text-muted sm:text-right">{b}</span>
-                    </motion.p>
-                  ))}
-                </div>
-              ))}
-              <motion.div className="mt-5" {...line(n++)}>
-                <p className="text-sm font-semibold text-accent">Skills</p>
-                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{skills.slice(0, 2).flatMap((g) => g.items).join(', ')}</p>
-              </motion.div>
-            </div>
-          </motion.div>
+        <div className="lg:col-span-7 lg:col-start-6">
+          {jobs.length > 0 && <Block title="Experience"><Entries items={jobs} /></Block>}
+          {schools.length > 0 && <Block title="Education"><Entries items={schools} /></Block>}
+          {projects.length > 0 && (
+            <Block title="Projects">
+              <ul className="space-y-5">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/work/${p.slug}`} className="group block">
+                      <span className="font-medium underline decoration-muted/50 decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:decoration-accent">{p.title}</span>
+                      <span className="mt-1 block text-muted">{(p.tech || []).slice(0, 5).join(', ')}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+          {groups.length > 0 && (
+            <Block title="Skills">
+              <dl className="space-y-3">
+                {groups.map((g, i) => (
+                  <div key={i} className="grid gap-x-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+                    <dt className="text-muted">{g.group}</dt>
+                    <dd>{g.items.slice(0, 6).join(', ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Block>
+          )}
+          {training.length > 0 && <Block title="Training and leadership"><Entries items={training} /></Block>}
+          {languages.length > 0 && <Block title="Languages"><p>{languages.join(', ')}</p></Block>}
         </div>
       </div>
     </section>
