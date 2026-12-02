@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-export default function LocalTime({ timezone = 'Asia/Dhaka', className = '' }) {
+export default function LocalTime({ timezone = 'Asia/Dhaka', className = '', city = true }) {
   const [now, setNow] = useState(null);
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -13,7 +13,7 @@ export default function LocalTime({ timezone = 'Asia/Dhaka', className = '' }) {
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: timezone }).format(now);
   return (
     <span className={className}>
-      {time} <span className="text-muted">Dhaka</span>
+      {time}{city && <span className="text-muted"> {timezone.split("/").pop().replace(/_/g, " ")}</span>}
     </span>
   );
 }

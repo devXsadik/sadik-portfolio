@@ -10,7 +10,7 @@ cover: ""
 github: https://github.com/devXsadik/aegis
 live: ""
 featured: true
-order: 1
+order: 3
 status: published
 ---
 

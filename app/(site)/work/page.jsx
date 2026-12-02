@@ -1,7 +1,8 @@
 import WorkList from '@/components/site/WorkList';
 import Archive from '@/components/site/Archive';
 import { RiseText, SectionHead } from '@/components/site/motion';
-import { getProjects } from '@/lib/content';
+import { getProjects, getSite } from '@/lib/content';
+import { splitEmphasis } from '@/lib/markdown';
 
 export const metadata = {
   title: 'Work',
@@ -10,7 +11,7 @@ export const metadata = {
 };
 
 export default async function WorkPage() {
-  const projects = await getProjects();
+  const [projects, { work }] = await Promise.all([getProjects(), getSite()]);
   const featured = projects.filter((p) => p.featured);
   const archive = projects.map(({ body, ...p }) => ({ ...p, hasBody: Boolean(body?.trim()) }));
 
@@ -19,10 +20,10 @@ export default async function WorkPage() {
       <section className="mx-auto max-w-[1400px] px-5 pb-16 pt-36 md:px-10 md:pt-48">
         <p className="label">Index · {projects.length} projects</p>
         <h1 className="display mt-4 text-[clamp(2.6rem,6.5vw,6rem)] leading-[1]">
-          <RiseText immediate parts={[{ text: 'Things I have ' }, { em: true, text: 'built.' }]} />
+          <RiseText immediate parts={splitEmphasis(work.heading)} />
         </h1>
         <p className="mt-8 max-w-xl text-lg text-soft">
-          A few case studies first, then everything else: hackathon builds, open source, client-style apps and the course projects I learned on.
+          {work.text}
         </p>
       </section>
 

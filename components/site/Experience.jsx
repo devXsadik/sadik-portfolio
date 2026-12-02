@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import Spotlight from './Spotlight';
 import { EASE, RiseText } from './motion';
+import { splitEmphasis } from '@/lib/markdown';
 
 // One commit: a branch leaves the main line and lands on its card.
 function Entry({ item, index, active, passed, onActive, reduce }) {
@@ -96,7 +97,7 @@ function Principle({ p, index, reduce }) {
   );
 }
 
-export default function Experience({ items, principles }) {
+export default function Experience({ heading, items = [] }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -113,15 +114,15 @@ export default function Experience({ items, principles }) {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <h2 className="display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1]">
-              <RiseText parts={[{ text: 'Short so far, ' }, { em: true, text: 'built' }, { text: ' to last.' }]} />
+              <RiseText parts={splitEmphasis(heading)} />
             </h2>
 
-            <div className="mt-12 hidden max-w-sm lg:block">
+            <div className="mt-12 hidden max-w-md lg:block">
               <div className="relative h-[4.4rem] overflow-hidden" aria-hidden>
                 <AnimatePresence initial={false}>
                   <motion.p
                     key={now?.period}
-                    className="absolute inset-x-0 top-0 whitespace-nowrap font-mono text-[clamp(1.9rem,3vw,2.6rem)] font-medium leading-[4.4rem] tracking-tight text-accent"
+                    className="absolute inset-x-0 top-0 whitespace-nowrap font-mono text-[clamp(1.3rem,2vw,1.75rem)] font-medium leading-[4.4rem] tracking-tight text-accent"
                     initial={reduce ? { opacity: 0 } : { y: '100%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
                     exit={reduce ? { opacity: 0 } : { y: '-100%', opacity: 0 }}
@@ -159,14 +160,20 @@ export default function Experience({ items, principles }) {
         </ol>
       </div>
 
-      {principles?.length > 0 && (
-        <div className="mt-28">
-          <h3 className="display text-[clamp(1.8rem,3.4vw,3rem)] leading-none"><RiseText parts={[{ text: 'How I work' }]} /></h3>
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {principles.map((p, i) => <Principle key={p.title} p={p} index={i} reduce={reduce} />)}
-          </ul>
-        </div>
-      )}
+    </section>
+  );
+}
+
+export function Principles({ section, items }) {
+  const reduce = useReducedMotion();
+  if (!items?.length) return null;
+  return (
+    <section id="principles" className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-24">
+      <h2 className="display text-[clamp(1.8rem,3.4vw,3rem)] leading-none"><RiseText parts={splitEmphasis(section.heading)} /></h2>
+      {section.text && <p className="mt-5 max-w-xl leading-relaxed text-soft md:text-lg">{section.text}</p>}
+      <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        {items.map((p, i) => <Principle key={i} p={p} index={i} reduce={reduce} />)}
+      </ul>
     </section>
   );
 }

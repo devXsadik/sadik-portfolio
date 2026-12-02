@@ -10,7 +10,7 @@ cover: /images/work/computepulse.webp
 github: https://github.com/devXsadik/computepulse-ai
 live: https://computepulse.vercel.app
 featured: true
-order: 2
+order: 4
 status: published
 ---
 

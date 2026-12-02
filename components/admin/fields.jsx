@@ -166,6 +166,52 @@ export function ImageField({ label, hint, value, onChange }) {
   );
 }
 
+// A PDF or any other file that is linked to rather than shown.
+export function FileField({ label, hint, value, onChange }) {
+  const ref = useRef(null);
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const pick = async (file) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      onChange((await upload(file)).url);
+      toast('File uploaded. Save to use it.');
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div>
+      <Text label={label} hint={hint} value={value} onChange={onChange} placeholder="/uploads/… or https://…" />
+      <button type="button" disabled={busy} onClick={() => ref.current?.click()} className="mt-2 rounded border border-line px-2.5 py-1 text-xs hover:border-fg">
+        {busy ? 'Uploading…' : 'Upload PDF'}
+      </button>
+      <input ref={ref} type="file" accept="application/pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; pick(f); }} />
+    </div>
+  );
+}
+
+export function LinkList({ label, items = [], onChange }) {
+  return (
+    <Repeater
+      label={label}
+      items={items}
+      onChange={onChange}
+      blank={{ label: '', href: '' }}
+      itemLabel={(l) => l.label}
+      render={(l, set) => (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Text label="Text" value={l.label} onChange={(v) => set({ label: v })} />
+          <Text label="Link" placeholder="/blog, /#contact or https://…" value={l.href} onChange={(v) => set({ href: v })} />
+        </div>
+      )}
+    />
+  );
+}
+
 // A list of objects you can add to, remove from and reorder.
 export function Repeater({ label, items = [], onChange, blank, render, itemLabel }) {
   const update = (i, patch) => onChange(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));

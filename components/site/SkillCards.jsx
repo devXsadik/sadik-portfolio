@@ -9,7 +9,7 @@ const chip = { hidden: { opacity: 0, scale: 0.8 }, show: { opacity: 1, scale: 1,
 export default function SkillCards({ skills }) {
   const reduce = useReducedMotion();
   return (
-    <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {skills.map((g, i) => (
         <motion.li key={g.group} custom={i} variants={card} initial={reduce ? false : 'hidden'} whileInView="show" viewport={{ once: true, margin: '0px 0px -8% 0px' }}>
           <Spotlight className="h-full rounded-2xl border border-line bg-bg p-6 transition-[border-color] duration-500 hover:border-accent">

@@ -1,67 +1,50 @@
-'use client';
 import Link from 'next/link';
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import LocalTime from './LocalTime';
 import Wordmark from './Wordmark';
+import { isExternal } from '@/lib/site-defaults';
 
-export default function Footer({ profile, socials }) {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  // The big wordmark rises into place as the footer scrolls in.
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['60%', '0%']);
-  const year = new Date().getFullYear();
+function FooterLink({ link }) {
+  const cls = 'inline-block py-1 text-soft transition-colors hover:text-fg';
+  const page = link.href.startsWith('/') && !/\.\w+$/.test(link.href);
+  return page ? (
+    <Link href={link.href} className={cls}>{link.label}</Link>
+  ) : (
+    <a href={link.href} target={isExternal(link.href) ? '_blank' : undefined} rel="noopener noreferrer" className={cls}>{link.label}</a>
+  );
+}
 
+export default function Footer({ profile, footer, columns }) {
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t border-line">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pt-16 md:grid-cols-12 md:px-10">
-        <div className="md:col-span-5">
-          <p className="label">Get in touch</p>
-          <a href={`mailto:${profile.email}`} className="display mt-3 block break-all text-3xl hover:text-accent md:text-4xl">
-            {profile.email}
-          </a>
-        </div>
-        <div className="md:col-span-3 md:col-start-7">
-          <p className="label">Elsewhere</p>
-          <ul className="mt-3 space-y-1.5">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="link-u text-soft hover:text-fg">
-                  {s.label}
-                </a>
-              </li>
+    <footer className="border-t border-line">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="grid gap-12 py-14 md:py-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <p className="text-lg font-semibold tracking-tight">{profile.name}</p>
+            <p className="mt-1 max-w-sm text-muted">{footer.tagline || profile.role}</p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] lg:col-span-6 lg:col-start-7">
+            {columns.map((c, i) => (
+              <div key={i} className="min-w-0">
+                <p className="text-sm font-medium text-muted">{c.title}</p>
+                <ul className="mt-2">
+                  {c.links.map((l, j) => <li key={j}><FooterLink link={l} /></li>)}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </nav>
         </div>
-        <div className="md:col-span-3">
-          <p className="label">Pages</p>
-          <ul className="mt-3 space-y-1.5">
-            <li><Link href="/work" className="link-u text-soft hover:text-fg">All work</Link></li>
-            <li><Link href="/blog" className="link-u text-soft hover:text-fg">Writing</Link></li>
-            {profile.resumeUrl && <li><a href={profile.resumeUrl} className="link-u text-soft hover:text-fg">Résumé</a></li>}
-            <li><a href="/rss.xml" className="link-u text-soft hover:text-fg">RSS</a></li>
-          </ul>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line py-6 text-sm text-muted">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          {footer.note && <span>{footer.note}</span>}
+          {footer.showTime && <LocalTime timezone={profile.timezone} className="tabular-nums" />}
+          <a href="#main" className="py-1 transition-colors hover:text-fg">Back to top</a>
         </div>
       </div>
-
-      <div className="mx-auto mt-16 flex max-w-[1400px] items-center justify-between px-5 font-mono text-xs text-muted md:px-10">
-        <span>© {year} {profile.name}</span>
-        <LocalTime timezone={profile.timezone} />
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="link-u hover:text-fg"
-        >
-          Back to top ↑
-        </button>
-      </div>
-
-      <div className="mt-6 select-none overflow-hidden" aria-hidden>
-        <motion.div style={{ y }}>
+      {footer.showWordmark && (
+        <div className="select-none overflow-hidden" aria-hidden>
           <Wordmark text={profile.shortName.toUpperCase()} className="text-fg" />
-        </motion.div>
-      </div>
+        </div>
+      )}
     </footer>
   );
 }

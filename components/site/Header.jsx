@@ -7,14 +7,8 @@ import ThemeToggle from './ThemeToggle';
 import LocalTime from './LocalTime';
 import { EASE } from './motion';
 
-const LINKS = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#about', label: 'About' },
-  { href: '/blog', label: 'Writing' },
-  { href: '/#contact', label: 'Contact' },
-];
 
-export default function Header({ name, shortName, timezone, available }) {
+export default function Header({ links, name, shortName, timezone, available }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -45,9 +39,9 @@ export default function Header({ name, shortName, timezone, available }) {
             <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-hover:scale-150" aria-hidden />
           </Link>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
-            {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="link-u text-sm text-soft hover:text-fg">
+          <nav className="hidden items-center gap-5 md:flex lg:gap-8" aria-label="Main">
+            {links.map((l, i) => (
+              <Link key={i} href={l.href} className="link-u text-sm text-soft hover:text-fg">
                 {l.label}
               </Link>
             ))}
@@ -83,8 +77,8 @@ export default function Header({ name, shortName, timezone, available }) {
             transition={{ duration: 0.7, ease: EASE }}
           >
             <nav className="flex flex-col" aria-label="Mobile">
-              {LINKS.map((l, i) => (
-                <div key={l.href} className="overflow-hidden border-b border-line">
+              {links.map((l, i) => (
+                <div key={i} className="overflow-hidden border-b border-line">
                   <motion.div
                     initial={{ y: '100%' }}
                     animate={{ y: 0 }}

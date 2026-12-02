@@ -61,10 +61,11 @@ export default function Overview() {
           <Stat label="Mode" value={status ? (status.mode === 'github' ? 'GitHub' : 'Local') : '–'} small />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Action href="/admin/posts/new" title="Write a post" desc="Markdown, images, drafts" />
           <Action href="/admin/projects/new" title="Add a project" desc="Case study or archive entry" />
           <Action href="/admin/site" title="Edit site content" desc="Bio, experience, skills, links" />
+          <Action href="/admin/layout-editor" title="Arrange the homepage" desc="Move, hide, add and remove sections" />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">

@@ -10,7 +10,7 @@ cover: ""
 github: https://github.com/devXsadik/Bd-map
 live: https://www.npmjs.com/package/bd-map-explorer
 featured: true
-order: 4
+order: 7
 status: published
 ---
 
