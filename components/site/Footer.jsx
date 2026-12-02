@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import LocalTime from './LocalTime';
+import Wordmark from './Wordmark';
 
 export default function Footer({ profile, socials }) {
   const ref = useRef(null);
@@ -17,7 +18,7 @@ export default function Footer({ profile, socials }) {
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pt-16 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5">
           <p className="label">Get in touch</p>
-          <a href={`mailto:${profile.email}`} className="serif mt-3 block break-all text-3xl hover:text-accent md:text-4xl">
+          <a href={`mailto:${profile.email}`} className="display mt-3 block break-all text-3xl hover:text-accent md:text-4xl">
             {profile.email}
           </a>
         </div>
@@ -57,13 +58,9 @@ export default function Footer({ profile, socials }) {
       </div>
 
       <div className="mt-6 select-none overflow-hidden" aria-hidden>
-        <motion.p
-          style={{ y }}
-          className="serif whitespace-nowrap px-3 text-center leading-[0.8] tracking-[-0.04em] text-fg"
-        >
-          <span className="text-[21vw]">{profile.shortName}</span>
-          <span className="serif-em text-[21vw] text-accent">.</span>
-        </motion.p>
+        <motion.div style={{ y }}>
+          <Wordmark text={profile.shortName.toUpperCase()} className="text-fg" />
+        </motion.div>
       </div>
     </footer>
   );

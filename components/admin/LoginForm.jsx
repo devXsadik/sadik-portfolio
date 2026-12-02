@@ -56,7 +56,7 @@ export default function LoginForm() {
         <p className="font-mono text-xs uppercase tracking-[0.1em] opacity-60">Studio · Private</p>
         <div>
           <p className="serif text-6xl leading-[0.95]">
-            Write, edit, <span className="serif-em text-accent">publish.</span>
+            Write, edit, <span className="serif-em text-bg">publish.</span>
           </p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed opacity-70">
             Everything on the site is managed from here. Changes are committed to GitHub and go live in about a minute.

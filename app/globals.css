@@ -2,30 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── Design tokens ──────────────────────────────────────────
-   Warm paper and ink, one accent. Everything else is derived. */
-:root {
-  --bg: #f2efe8;
-  --bg-raised: #ebe7de;
-  --fg: #141311;
-  --fg-soft: #3b3934;
-  --muted: #75716a;
-  --line: #d8d3c8;
-  --accent: #d6461f;
-  --accent-ink: #fff8f2;
-  --selection: #f6c7b4;
-}
-.dark {
-  --bg: #0f0e0c;
-  --bg-raised: #181715;
-  --fg: #ece8df;
-  --fg-soft: #c9c4b8;
-  --muted: #8b867c;
-  --line: #2a2824;
-  --accent: #ff6a3d;
-  --accent-ink: #160a05;
-  --selection: #5a2312;
-}
+/* Colour tokens come from lib/themes.js, printed by app/layout.jsx. */
 
 @theme inline {
   --color-bg: var(--bg);
@@ -35,6 +12,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-gold: var(--gold);
   --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -63,17 +41,6 @@ body {
   border-radius: 2px;
 }
 
-/* Fine film grain over the page; gives the flat colours some tooth. */
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.dark .grain::after { opacity: 0.07; }
 
 /* ─── Type helpers ─────────────────────────────────────────── */
 .serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
@@ -85,6 +52,44 @@ body {
   text-transform: uppercase;
   color: var(--muted);
 }
+/* Headlines: Geist, tight. */
+.display { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.035em; }
+.display-em { color: var(--accent); }
+.site .label { font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.kinetic { transition: color 0.3s; }
+.group:hover .kinetic, .group:focus-visible .kinetic { color: var(--accent); }
+.dots { background-image: radial-gradient(currentColor 1.2px, transparent 1.2px); background-size: 20px 20px; }
+.wordmark {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: min(27vw, 24rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+.wordmark span { font-weight: 600; transition: font-weight 0.4s var(--ease-out-expo), color 0.4s; }
+
+/* Cards lit by the cursor (components/site/Spotlight.jsx) */
+.spotlight { position: relative; overflow: hidden; }
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  transition: opacity 0.4s;
+}
+.spotlight > * { position: relative; }
+@media (hover: hover) { .spotlight:hover::before { opacity: 1; } }
+
+/* Tool matrix: tiles pop in along a diagonal */
+.stack-cell { opacity: 0; transform: scale(0.2); }
+.stack-cell.is-in { opacity: 1; transform: none; transition: opacity 0.4s var(--d), transform 0.6s var(--ease-out-expo) var(--d); }
+
+/* Theme picker */
+.theme-panel { animation: panel-in 0.25s var(--ease-out-expo); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Animated underline for text links */
 .link-u {
@@ -100,9 +105,11 @@ body {
 .prose-site { color: var(--fg-soft); font-size: 1.075rem; line-height: 1.75; }
 .prose-site > * + * { margin-top: 1.25em; }
 .prose-site h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--fg);
-  font-size: 2rem;
+  font-size: 1.8rem;
   line-height: 1.15;
   margin-top: 2.2em;
 }
@@ -127,9 +134,9 @@ body {
 .prose-site blockquote {
   border-left: 2px solid var(--accent);
   padding-left: 1.25em;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.4rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.3rem;
   color: var(--fg);
 }
 .prose-site code {
@@ -141,8 +148,8 @@ body {
   padding: 0.1em 0.35em;
 }
 .prose-site pre {
-  background: #141311;
-  color: #ece8df;
+  background: #10151a;
+  color: #faeef5;
   border-radius: 10px;
   padding: 1.1rem 1.25rem;
   overflow-x: auto;
@@ -155,8 +162,9 @@ body {
 .prose-site table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .prose-site th, .prose-site td { border-bottom: 1px solid var(--line); padding: 0.6em 0.4em; text-align: left; }
 
-/* Marquee */
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* Page change */
+.page-in { animation: page-in 0.5s var(--ease-out-expo); }
+@keyframes page-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

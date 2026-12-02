@@ -25,7 +25,7 @@ export default function WorkList({ projects, start = 1 }) {
             >
               <span className="col-span-2 font-mono text-xs text-muted md:col-span-1">{String(start + i).padStart(2, '0')}</span>
               <span className="col-span-10 md:col-span-6">
-                <span className="serif block text-[clamp(1.9rem,4.4vw,4rem)] leading-[1] transition-transform duration-700 ease-out-expo group-hover:translate-x-3 md:group-hover:translate-x-5">
+                <span className="display block text-[clamp(1.9rem,4.4vw,4rem)] leading-[1] transition-transform duration-700 ease-out-expo group-hover:translate-x-3 md:group-hover:translate-x-5">
                   {p.title}
                 </span>
                 <span className="mt-3 block max-w-lg text-sm leading-relaxed text-muted">{p.summary}</span>

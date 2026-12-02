@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Magnetic from './Magnetic';
-import { EASE, RiseText, SectionHead } from './motion';
+import { EASE, RiseText } from './motion';
 import { splitEmphasis } from '@/lib/markdown';
 
 const TOPICS = ['A project', 'A job or internship', 'Just saying hi'];
@@ -54,11 +54,10 @@ export default function Contact({ contact, profile }) {
 
   return (
     <section id="contact" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-      <SectionHead index="05" label="Contact" />
 
       <div className="mt-12 grid gap-16 md:mt-16 md:grid-cols-12">
         <div className="md:col-span-6">
-          <h2 className="serif text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] tracking-[-0.025em]">
+          <h2 className="display text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] tracking-[-0.025em]">
             <RiseText parts={splitEmphasis(contact.heading)} />
           </h2>
           <p className="mt-8 max-w-md text-lg text-soft">{contact.text}</p>
@@ -67,7 +66,7 @@ export default function Contact({ contact, profile }) {
             <Magnetic>
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex h-14 items-center rounded-full bg-fg px-7 font-medium text-bg transition-colors duration-300 hover:bg-accent hover:text-accent-ink"
+                className="inline-flex h-12 items-center rounded-lg bg-fg px-7 font-medium text-bg transition-colors duration-300 hover:bg-accent hover:text-accent-ink"
               >
                 Email me
               </a>
@@ -88,7 +87,7 @@ export default function Contact({ contact, profile }) {
                 transition={{ duration: 0.6, ease: EASE }}
                 className="border-t border-line pt-8"
               >
-                <p className="serif text-4xl">Thank you.</p>
+                <p className="display text-4xl">Thank you.</p>
                 <p className="mt-3 text-soft">Your message is on its way. I&apos;ll get back to you soon.</p>
               </motion.div>
             ) : (
@@ -102,7 +101,7 @@ export default function Contact({ contact, profile }) {
                         key={t}
                         onClick={() => setTopic(t)}
                         aria-pressed={topic === t}
-                        className={`rounded-full border px-4 py-2 text-sm transition-colors duration-300 ${
+                        className={`rounded-lg border px-4 py-2 text-sm transition-colors duration-300 ${
                           topic === t ? 'border-fg bg-fg text-bg' : 'border-line text-soft hover:border-fg'
                         }`}
                       >

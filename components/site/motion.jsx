@@ -8,7 +8,7 @@ import { useRef } from 'react';
 export const EASE = [0.16, 1, 0.3, 1];
 
 // Splits a string into words that slide up from behind a mask.
-// `text` may contain *italic* segments that render in the serif accent.
+// `text` may contain *italic* segments that render in the display accent.
 export function RiseText({ parts, as: Tag = 'span', className = '', delay = 0, stagger = 0.045, once = true, immediate = false }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once, margin: '0px 0px -10% 0px' });
@@ -25,7 +25,7 @@ export function RiseText({ parts, as: Tag = 'span', className = '', delay = 0, s
           return (
             <span key={`${pi}-${wi}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
               <motion.span
-                className={`inline-block will-change-transform ${part.em ? 'serif-em text-accent' : ''}`}
+                className={`inline-block will-change-transform ${part.em ? 'display-em' : ''}`}
                 initial={reduce ? false : { y: '110%' }}
                 animate={show ? { y: '0%' } : undefined}
                 transition={{ duration: 1, ease: EASE, delay: delay + idx * stagger }}
@@ -72,15 +72,13 @@ export function Rule({ className = '', delay = 0 }) {
   );
 }
 
-export function SectionHead({ index, label, children, className = '' }) {
+export function SectionHead({ label, children, className = '' }) {
   return (
     <div className={className}>
       <div className="flex items-baseline justify-between gap-4">
-        <p className="label">
-          <span className="text-accent">{index}</span>
-          <span className="mx-2">/</span>
+        <h2 className="display text-2xl text-fg md:text-3xl">
           {label}
-        </p>
+        </h2>
       </div>
       <Rule className="mt-4" />
       {children}

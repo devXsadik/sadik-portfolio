@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { getSite } from '@/lib/content';
 import { THEME_SCRIPT } from '@/lib/csp';
+import { themeCss } from '@/lib/themes';
 import './globals.css';
 
 const instrument = localFont({
@@ -37,8 +38,8 @@ export async function generateMetadata() {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2efe8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f0e0c' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c1110' },
   ],
 };
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
       className={`${GeistSans.variable} ${GeistMono.variable} ${instrument.variable}`}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-bg text-fg">{children}</body>

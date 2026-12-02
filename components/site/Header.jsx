@@ -16,7 +16,6 @@ const LINKS = [
 
 export default function Header({ name, shortName, timezone, available }) {
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -24,7 +23,6 @@ export default function Header({ name, shortName, timezone, available }) {
   // Slides away while reading down, comes back as soon as you scroll up.
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 24);
     setHidden(y > 160 && y > prev && !open);
   });
 
@@ -39,13 +37,11 @@ export default function Header({ name, shortName, timezone, available }) {
       <motion.header
         animate={{ y: hidden ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease: EASE }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-          scrolled && !open ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent'
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md"
       >
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-5 md:px-10">
           <Link href="/" className="group flex items-baseline gap-2" aria-label={`${name}, home`}>
-            <span className="serif text-2xl leading-none">{shortName}</span>
+            <span className="display text-xl leading-none">{shortName}</span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-hover:scale-150" aria-hidden />
           </Link>
 
@@ -68,7 +64,7 @@ export default function Header({ name, shortName, timezone, available }) {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative grid h-9 w-9 place-items-center rounded-full border border-line md:hidden"
+              className="relative grid h-9 w-9 place-items-center rounded-lg border border-line md:hidden"
             >
               <span className={`absolute h-px w-4 bg-fg transition-transform duration-500 ease-out-expo ${open ? 'rotate-45' : '-translate-y-[3px]'}`} />
               <span className={`absolute h-px w-4 bg-fg transition-transform duration-500 ease-out-expo ${open ? '-rotate-45' : 'translate-y-[3px]'}`} />
@@ -95,7 +91,7 @@ export default function Header({ name, shortName, timezone, available }) {
                     transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.06 }}
                   >
                     <Link href={l.href} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-4">
-                      <span className="serif text-5xl">{l.label}</span>
+                      <span className="display text-5xl">{l.label}</span>
                       <span className="font-mono text-xs text-muted">0{i + 1}</span>
                     </Link>
                   </motion.div>

@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }) {
     <article className="pb-24 pt-32 md:pt-44">
       <header className="mx-auto max-w-[1400px] px-5 md:px-10">
         <Link href="/work" className="link-u font-mono text-xs text-muted hover:text-fg">← All work</Link>
-        <h1 className="serif mt-8 text-[clamp(3rem,9vw,9rem)] leading-[0.92] tracking-[-0.03em]">
+        <h1 className="display mt-8 text-[clamp(2.6rem,6.5vw,6rem)] leading-[1]">
           <RiseText immediate parts={[{ text: p.title }]} />
         </h1>
         <FadeUp delay={0.3} className="mt-10 grid gap-10 border-t border-line pt-6 md:grid-cols-12">
@@ -86,8 +86,8 @@ export default async function ProjectPage({ params }) {
       {next && next.slug !== p.slug && (
         <Link href={`/work/${next.slug}`} className="group mx-auto mt-32 block max-w-[1400px] border-t border-line px-5 pt-10 md:px-10">
           <p className="label">Next project</p>
-          <p className="serif mt-4 text-[clamp(2.5rem,7vw,7rem)] leading-none transition-transform duration-700 ease-out-expo group-hover:translate-x-4">
-            {next.title} <span className="serif-em text-accent">→</span>
+          <p className="display mt-4 text-[clamp(2.5rem,7vw,7rem)] leading-none transition-transform duration-700 ease-out-expo group-hover:translate-x-4">
+            {next.title} <span className="display-em">→</span>
           </p>
         </Link>
       )}

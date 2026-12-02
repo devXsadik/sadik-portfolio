@@ -38,7 +38,7 @@ export default async function PostPage({ params }) {
         <p className="mt-10 font-mono text-xs text-muted">
           {formatDate(p.date)} · {readingTime(p.body)} min read{p.tags?.length ? ` · ${p.tags.join(', ')}` : ''}
         </p>
-        <h1 className="serif mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1] tracking-[-0.02em]">
+        <h1 className="display mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1] tracking-[-0.02em]">
           <RiseText immediate stagger={0.03} parts={[{ text: p.title }]} />
         </h1>
         {p.excerpt && (

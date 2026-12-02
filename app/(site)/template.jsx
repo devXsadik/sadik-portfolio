@@ -1,16 +1,5 @@
-'use client';
-import { motion, useReducedMotion } from 'motion/react';
-
-// Each navigation fades the new page in with a short rise.
+// Each navigation fades the new page in. Opacity only, so sticky and fixed
+// elements inside keep working.
 export default function Template({ children }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }

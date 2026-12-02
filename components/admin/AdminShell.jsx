@@ -73,7 +73,7 @@ export default function AdminShell({ children }) {
               )}
               <div className="flex items-center justify-between">
                 <button type="button" onClick={logout} className="text-sm text-soft hover:text-accent">Log out</button>
-                <ThemeToggle />
+                <ThemeToggle up />
               </div>
             </div>
           </div>
