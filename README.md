@@ -47,6 +47,9 @@ npm run dev                     # http://localhost:3000, admin at /admin
    `GITHUB_BRANCH=main`. Redeploy.
 4. Open `/admin`, sign in with your password and the 6-digit code.
 
+On a Vercel **preview** deployment the admin saves to that preview's own branch
+instead of `GITHUB_BRANCH`, so you can try it out without changing the live site.
+
 ## Security
 
 | Layer | What it does |
