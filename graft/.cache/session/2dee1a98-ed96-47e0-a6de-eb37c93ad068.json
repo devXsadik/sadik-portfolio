@@ -2,11 +2,21 @@
   "graftReads": 0,
   "sourceReads": 8,
   "savedTokens": 0,
-  "injectedPointers": [],
+  "injectedPointers": [
+    "components/site/CodeWall.jsx:L317-L319",
+    "components/admin/AdminShell.jsx:L18-L87",
+    "components/admin/Overview.jsx:L24-L137",
+    "scripts/studio-setup.mjs",
+    "app/api/admin/login/route.js:L23-L55",
+    "lib/password.js",
+    "components/site/DotGrid.jsx:L20-L44",
+    "components/site/CodeWall.jsx:L320-L326",
+    "lib/site-defaults.js"
+  ],
   "nudges": 2,
-  "promptAsks": 4,
+  "promptAsks": 8,
   "host": "claude-code",
-  "lastBillingUuid": "197754ff-72e0-4498-9fc5-5df8ff9fdcf4",
-  "inputCostMicros": 7481767,
-  "inputTokensBilled": 9280651
+  "lastBillingUuid": "4919ce1c-769e-4ad1-a965-95fdd1eafa5b",
+  "inputCostMicros": 8825471,
+  "inputTokensBilled": 11886475
 }
