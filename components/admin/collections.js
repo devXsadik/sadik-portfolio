@@ -16,7 +16,7 @@ export const CONFIG = {
     singular: 'post',
     desc: 'Articles shown on /blog and in the RSS feed.',
     publicPath: '/blog',
-    blank: () => ({ title: '', excerpt: '', date: new Date().toISOString().slice(0, 10), tags: [], cover: '', status: 'draft' }),
+    blank: () => ({ title: '', excerpt: '', date: new Date().toISOString().slice(0, 10), tags: [], cover: '', featured: false, status: 'draft' }),
     template: '',
   },
 };

@@ -9,8 +9,8 @@ tech: [Python, Flask, Pandas, Next.js, React]
 cover: /images/work/dataforge.webp
 github: https://github.com/devXsadik/dataset-file-convertor
 live: https://dataforge-binary.vercel.app
-featured: true
-order: 5
+featured: false
+order: 8
 status: published
 ---
 

@@ -176,6 +176,7 @@ export default function EntryEditor({ collection, slug: initialSlug }) {
               <>
                 <Text label="Date" type="date" value={data.date} onChange={(v) => set({ date: v })} />
                 <Tags label="Tags" value={data.tags} onChange={(v) => set({ tags: v })} />
+                <Toggle label="Lead post" hint="Show it first on the blog and homepage" checked={data.featured} onChange={(v) => set({ featured: v })} />
               </>
             )}
             <Select

@@ -1,16 +1,43 @@
 'use client';
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import Magnetic from './Magnetic';
-import { EASE, RiseText } from './motion';
+import { useId, useState } from 'react';
+import LocalTime from './LocalTime';
+import { FadeUp, RiseText } from './motion';
 import { splitEmphasis } from '@/lib/markdown';
+import { isExternal, safeUrl } from '@/lib/site-defaults';
 
-const TOPICS = ['A project', 'A job or internship', 'Just saying hi'];
+const control =
+  'block w-full rounded-md border border-muted/45 bg-bg px-3.5 py-3 text-base text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-200 hover:border-muted focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-accent/20';
 
-export default function Contact({ contact, profile }) {
-  const [topic, setTopic] = useState(TOPICS[0]);
+function Field({ label, as: Tag = 'input', ...rest }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium">{label}</label>
+      <Tag id={id} className={`${control} ${Tag === 'textarea' ? 'min-h-40 resize-y leading-relaxed' : 'h-12'}`} {...rest} />
+    </div>
+  );
+}
+
+function Row({ label, children }) {
+  return (
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-line py-3.5">
+      <dt className="text-muted">{label}</dt>
+      <dd className="min-w-0 break-words">{children}</dd>
+    </div>
+  );
+}
+
+const link = 'underline decoration-muted/50 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent';
+
+export default function Contact({ contact, profile, socials = [] }) {
+  const topics = (contact.topics || []).filter((t) => t.label);
+  const links = socials.filter((s) => s.label && s.url && !/^mailto:/i.test(s.url));
+  const group = useId();
+  const [pick, setPick] = useState(0);
   const [state, setState] = useState('idle'); // idle | sending | sent | error
+  const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const topic = topics[pick];
 
   const copy = async () => {
     try {
@@ -22,10 +49,9 @@ export default function Contact({ contact, profile }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(form.entries());
-    payload.topic = topic;
+    const payload = { ...Object.fromEntries(new FormData(e.currentTarget).entries()), topic: topic?.label || 'Contact' };
     setState('sending');
+    setError('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -39,107 +65,97 @@ export default function Contact({ contact, profile }) {
       if (res.status === 503) {
         // No delivery configured: hand over to the visitor's mail app.
         const body = `${payload.message}\n\n${payload.name}${payload.email ? ` (${payload.email})` : ''}`;
-        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`${topic} from ${payload.name}`)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`${payload.topic} from ${payload.name}`)}&body=${encodeURIComponent(body)}`;
         setState('idle');
         return;
       }
+      const data = await res.json().catch(() => ({}));
+      setError(res.status === 422 || res.status === 429 ? data.error : "Couldn't send. Try email instead.");
       setState('error');
     } catch {
+      setError("Couldn't send. Try email instead.");
       setState('error');
     }
   };
 
-  const input =
-    'w-full border-0 border-b border-line bg-transparent py-3 text-lg text-fg placeholder:text-muted/70 transition-colors focus:border-fg focus:outline-none focus-visible:outline-none';
-
   return (
-    <section id="contact" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-
-      <div className="mt-12 grid gap-16 md:mt-16 md:grid-cols-12">
-        <div className="md:col-span-6">
-          <h2 className="display text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] tracking-[-0.025em]">
-            <RiseText parts={splitEmphasis(contact.heading)} />
+    <section id="contact" className="border-t border-line bg-raised">
+      <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <h2 className="display text-balance text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]">
+            <RiseText parts={splitEmphasis(contact.heading).map((p) => ({ text: p.text }))} />
           </h2>
-          <p className="mt-8 max-w-md text-lg text-soft">{contact.text}</p>
+          {contact.text && <p className="mt-5 max-w-md text-lg leading-relaxed text-soft">{contact.text}</p>}
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Magnetic>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex h-12 items-center rounded-lg bg-fg px-7 font-medium text-bg transition-colors duration-300 hover:bg-accent hover:text-accent-ink"
-              >
-                Email me
-              </a>
-            </Magnetic>
-            <button type="button" onClick={copy} className="link-u font-mono text-sm text-soft hover:text-fg">
-              {copied ? 'Copied ✓' : profile.email}
-            </button>
-          </div>
+          <FadeUp y={16} className="mt-10 max-w-lg md:mt-14">
+            <dl className="border-b border-line">
+              <Row label="Email">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <a href={`mailto:${profile.email}`} className={`${link} min-w-0 break-all`}>{profile.email}</a>
+                  <button type="button" onClick={copy} aria-live="polite" className="text-sm text-muted transition-colors hover:text-fg">{copied ? 'Copied' : 'Copy'}</button>
+                </span>
+              </Row>
+              <Row label="Location">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  {profile.location}
+                  <LocalTime timezone={profile.timezone} city={false} className="text-sm tabular-nums text-muted" />
+                </span>
+              </Row>
+              {profile.available && profile.availability && <Row label="Available">{profile.availability}</Row>}
+              {links.length > 0 && (
+                <Row label="Profiles">
+                  <span className="flex flex-wrap gap-x-5 gap-y-1">
+                    {links.map((s) => (
+                      <a key={s.label} href={safeUrl(s.url)} target={isExternal(s.url) ? '_blank' : undefined} rel="noopener noreferrer" className={link}>{s.label}</a>
+                    ))}
+                  </span>
+                </Row>
+              )}
+            </dl>
+          </FadeUp>
         </div>
 
-        <div className="md:col-span-5 md:col-start-8">
-          <AnimatePresence mode="wait">
-            {state === 'sent' ? (
-              <motion.div
-                key="sent"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-                className="border-t border-line pt-8"
-              >
-                <p className="display text-4xl">Thank you.</p>
-                <p className="mt-3 text-soft">Your message is on its way. I&apos;ll get back to you soon.</p>
-              </motion.div>
-            ) : (
-              <motion.form key="form" onSubmit={submit} className="space-y-8" exit={{ opacity: 0 }}>
+        <div className="lg:col-span-6 lg:col-start-7">
+          {state === 'sent' ? (
+            <FadeUp y={12} role="status" className="border-t-2 border-accent pt-8">
+              <p className="display text-3xl">{contact.successTitle}</p>
+              <p className="mt-3 max-w-md text-lg leading-relaxed text-soft">{contact.successText}</p>
+              <button type="button" onClick={() => setState('idle')} className={`mt-8 font-medium ${link}`}>Send another message</button>
+            </FadeUp>
+          ) : (
+            <form onSubmit={submit} className="space-y-6">
+              {topics.length > 0 && (
                 <fieldset>
-                  <legend className="label mb-3">I&apos;m writing about</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {TOPICS.map((t) => (
-                      <button
-                        type="button"
-                        key={t}
-                        onClick={() => setTopic(t)}
-                        aria-pressed={topic === t}
-                        className={`rounded-lg border px-4 py-2 text-sm transition-colors duration-300 ${
-                          topic === t ? 'border-fg bg-fg text-bg' : 'border-line text-soft hover:border-fg'
-                        }`}
-                      >
-                        {t}
-                      </button>
+                  <legend className="mb-2 text-sm font-medium">{contact.topicLabel}</legend>
+                  <div className="flex flex-wrap gap-x-7 gap-y-1">
+                    {topics.map((t, i) => (
+                      <label key={i} className="flex min-h-11 cursor-pointer items-center gap-2.5">
+                        <input type="radio" name="topic" value={t.label} checked={pick === i} onChange={() => setPick(i)} className="h-[18px] w-[18px] accent-accent" id={`${group}-${i}`} />
+                        {t.label}
+                      </label>
                     ))}
                   </div>
                 </fieldset>
-                <label className="block">
-                  <span className="sr-only">Your name</span>
-                  <input name="name" required maxLength={120} placeholder="Your name" className={input} autoComplete="name" />
-                </label>
-                <label className="block">
-                  <span className="sr-only">Your email</span>
-                  <input name="email" type="email" required maxLength={200} placeholder="you@example.com" className={input} autoComplete="email" />
-                </label>
-                <label className="block">
-                  <span className="sr-only">Message</span>
-                  <textarea name="message" required rows={4} maxLength={4000} placeholder="What are you working on?" className={`${input} resize-none`} />
-                </label>
-                {/* Honeypot: hidden from people, filled in by bots. */}
-                <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-                <div className="flex items-center justify-between gap-4">
-                  <button
-                    type="submit"
-                    disabled={state === 'sending'}
-                    className="group inline-flex items-center gap-3 font-medium disabled:opacity-60"
-                  >
-                    <span className="grid h-11 w-11 place-items-center rounded-full border border-fg transition-all duration-300 group-hover:bg-fg group-hover:text-bg">
-                      →
-                    </span>
-                    {state === 'sending' ? 'Sending…' : 'Send message'}
-                  </button>
-                  {state === 'error' && <p className="text-sm text-accent">Couldn&apos;t send. Try email instead.</p>}
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
+              )}
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Field label="Name" name="name" required maxLength={120} autoComplete="name" />
+                <Field label="Email" name="email" type="email" required maxLength={200} autoComplete="email" />
+              </div>
+              <Field label="Message" as="textarea" name="message" required rows={6} maxLength={4000} placeholder={topic?.placeholder} />
+              {/* Honeypot: hidden from people, filled in by bots. */}
+              <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <button
+                  type="submit"
+                  disabled={state === 'sending'}
+                  className="h-12 w-full rounded-md bg-accent px-7 font-medium text-accent-ink transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+                >
+                  {state === 'sending' ? 'Sending…' : contact.buttonLabel}
+                </button>
+                <p role="alert" className="text-sm text-fg empty:hidden">{state === 'error' ? error : ''}</p>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

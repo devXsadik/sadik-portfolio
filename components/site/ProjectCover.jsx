@@ -5,7 +5,7 @@ export default function ProjectCover({ project, sizes = '100vw', priority = fals
   if (project.cover) {
     return (
       <span className={`relative block overflow-hidden bg-raised ${className}`}>
-        <Image src={project.cover} alt={`${project.title} screenshot`} fill sizes={sizes} priority={priority} className="object-cover object-left-top" />
+        <Image src={project.cover} alt={`${project.title} screenshot`} fill sizes={sizes} priority={priority} unoptimized={/^https?:/.test(project.cover)} className="object-cover object-left-top" />
       </span>
     );
   }

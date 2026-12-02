@@ -2,31 +2,35 @@
   "profile": {
     "name": "Hanjala Habib Sadik",
     "shortName": "Sadik",
-    "role": "Full-stack web developer",
+    "role": "Full-stack developer",
     "location": "Dhaka, Bangladesh",
     "timezone": "Asia/Dhaka",
     "email": "sadik.work.bd@gmail.com",
     "available": true,
     "availability": "Open to internships, freelance and junior roles",
     "photo": "/images/sadik.webp",
-    "resumeUrl": "/resume.html"
+    "resumeUrl": "/hanjala-habib-sadik-cv.pdf"
   },
   "hero": {
     "eyebrow": "Full-stack & AI engineer · CSE at DIU",
     "headline": "I build web apps and AI systems that are *fast to use* and *easy to trust.*",
-    "intro": "I'm Sadik, a computer science student in Dhaka. I build full-stack products with React, Next.js and Python, and AI systems where the important decisions are made by rules you can test."
+    "intro": "I'm Sadik, a junior web developer at CSE-TECH in Dhaka, where I also lead a team of interns. I build full-stack products with React, Next.js, Node.js and Python, and AI systems where the important decisions are made by rules you can test."
   },
   "about": {
     "heading": "A developer who cares about the *boring* parts too.",
     "body": "I started building for the web in 2024 and most of what I know came from shipping: a cricket community with live chat, an open-source map of Bangladesh on npm, a GPU failure predictor trained on real cluster data, and Aegis, an AI surveillance system that is my final-year project.\n\nI like the work between the screens: clean data models, sensible APIs, auth that doesn't leak, tests that run on every push, and interfaces that stay quick on a mid-range Android phone over 4G. When I use AI, I keep the decisions that matter in deterministic code and let the model do what it's good at.\n\nI'm finishing my B.Sc. in Computer Science & Engineering at Daffodil International University and compete in hackathons with Team Binary DIU. I'm looking for a team where I can learn from people better than me.",
     "facts": [
       {
+        "label": "Working at",
+        "value": "CSE-TECH, Dhaka: junior web developer and intern team lead"
+      },
+      {
         "label": "Based in",
         "value": "Dhaka, Bangladesh (UTC+6)"
       },
       {
         "label": "Studying",
-        "value": "B.Sc. CSE, Daffodil International University · CGPA 3.92 · graduating 2026"
+        "value": "B.Sc. CSE, Daffodil International University, 2023 to 2026"
       },
       {
         "label": "Team",
@@ -34,11 +38,36 @@
       },
       {
         "label": "Focus",
-        "value": "Full-stack JavaScript, Python APIs, applied AI and computer vision"
+        "value": "Full-stack JavaScript, Python APIs, applied AI and automation"
       }
     ]
   },
   "experience": [
+    {
+      "period": "Oct 2026 – Present",
+      "title": "Junior Web Developer",
+      "org": "CSE-TECH, Dhaka",
+      "job": true,
+      "description": "I build and maintain web applications from interface to backend, develop and integrate REST APIs, and improve performance. I also lead and guide interns and work with them on project delivery.",
+      "tags": [
+        "React",
+        "Node.js",
+        "REST APIs",
+        "Team lead"
+      ]
+    },
+    {
+      "period": "Feb – Sep 2026",
+      "title": "Web Developer",
+      "org": "CSE-TECH, Dhaka",
+      "job": true,
+      "description": "Built responsive interfaces and application features, integrated APIs and debugged them through to working web products.",
+      "tags": [
+        "Responsive UI",
+        "API integration",
+        "Debugging"
+      ]
+    },
     {
       "period": "2026",
       "title": "Hackathons with Team Binary DIU",
@@ -95,10 +124,10 @@
       ]
     },
     {
-      "period": "Graduating 2026",
+      "period": "2023 – 2026",
       "title": "B.Sc. in Computer Science & Engineering",
       "org": "Daffodil International University",
-      "description": "Data structures and algorithms, object-oriented programming, databases and artificial intelligence. CGPA 3.92.",
+      "description": "Data structures and algorithms, object-oriented programming, databases and artificial intelligence.",
       "tags": [
         "DSA",
         "DBMS",
@@ -116,7 +145,9 @@
         "Tailwind CSS",
         "Redux Toolkit",
         "Motion",
-        "Vite"
+        "Vite",
+        "Styled Components",
+        "Bootstrap"
       ]
     },
     {
@@ -128,7 +159,8 @@
         "Flask",
         "REST APIs",
         "Socket.io",
-        "JWT & OAuth2"
+        "JWT & OAuth2",
+        "Spring Boot"
       ]
     },
     {
@@ -140,7 +172,18 @@
         "OpenCV",
         "LightGBM",
         "SHAP",
-        "Pandas"
+        "Pandas",
+        "LLMs"
+      ]
+    },
+    {
+      "group": "Automation",
+      "items": [
+        "Playwright",
+        "Browser automation",
+        "Web scraping",
+        "n8n",
+        "Workflow automation"
       ]
     },
     {
@@ -155,15 +198,26 @@
       ]
     },
     {
+      "group": "Cloud & services",
+      "items": [
+        "Vercel",
+        "Netlify",
+        "Firebase",
+        "Microsoft Azure",
+        "Docker",
+        "Stripe"
+      ]
+    },
+    {
       "group": "Tooling",
       "items": [
         "Git",
         "GitHub Actions",
-        "Docker",
-        "Vercel",
-        "Firebase",
         "Linux",
-        "pytest"
+        "pytest",
+        "Postman",
+        "TanStack Query",
+        "Axios"
       ]
     },
     {
@@ -200,8 +254,8 @@
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/hanjala-habib-sadik-644680346/",
-      "handle": "in/hanjala-habib-sadik"
+      "url": "https://www.linkedin.com/in/devxsadik/",
+      "handle": "in/devxsadik"
     },
     {
       "label": "Email",
@@ -218,5 +272,51 @@
     "description": "Hanjala Habib Sadik is a full-stack web developer in Dhaka, Bangladesh, building with React, Next.js, Node.js and MongoDB.",
     "url": "https://hanjala-habib-sadik.vercel.app",
     "ogImage": "/og-image.png"
-  }
+  },
+  "credentials": [
+    {
+      "kind": "leadership",
+      "period": "Present",
+      "title": "Intern Team Lead",
+      "org": "CSE-TECH, Dhaka",
+      "points": [
+        "Manage and mentor a team of 6–8 interns day to day.",
+        "Assign tasks, track progress and own delivery of intern projects.",
+        "Help with technical problems, code review and coordination."
+      ]
+    },
+    {
+      "kind": "leadership",
+      "period": "Apr 2025 – Mar 2026",
+      "title": "Executive Member",
+      "org": "DIU Computer Programming Club (DIU CPC)",
+      "points": [
+        "Worked with the development team on official club repositories and internal platforms.",
+        "Contributed to technical initiatives and open-source projects."
+      ]
+    },
+    {
+      "kind": "training",
+      "period": "Jun – Jul 2025",
+      "title": "Digital Skills Training: React",
+      "org": "EDGE Project, Bangladesh Computer Council, ICT Division",
+      "points": [
+        "Government-funded React training, completed with a high score."
+      ]
+    },
+    {
+      "kind": "training",
+      "period": "2025",
+      "title": "Complete Web Development (MERN)",
+      "org": "Programming Hero, Batch 11",
+      "points": [
+        "Practical training in modern full-stack development with the MERN stack."
+      ]
+    }
+  ],
+  "languages": [
+    "Bangla",
+    "English",
+    "Hindi"
+  ]
 }

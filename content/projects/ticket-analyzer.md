@@ -10,7 +10,7 @@ cover: /images/work/ticket-analyzer.webp
 github: https://github.com/devXsadik/TeamBinaryDIU-TicketAnalyzer
 live: https://team-binary-diu-ticket-analyzer.vercel.app
 featured: true
-order: 3
+order: 5
 status: published
 ---
 

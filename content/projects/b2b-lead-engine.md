@@ -9,8 +9,8 @@ tech: [Python, LangGraph, LangChain, SQLAlchemy, SerpAPI, Next.js]
 cover: ""
 github: https://github.com/devXsadik/b2b-lead
 live: ""
-featured: true
-order: 6
+featured: false
+order: 9
 status: published
 ---
 

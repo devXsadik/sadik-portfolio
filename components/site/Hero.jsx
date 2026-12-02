@@ -4,9 +4,12 @@ import CodeWall from './CodeWall';
 import Magnetic from './Magnetic';
 import { RiseText, EASE } from './motion';
 import { splitEmphasis } from '@/lib/markdown';
+import { liveLinks } from '@/lib/site-defaults';
 
-export default function Hero({ hero, profile, github }) {
+export default function Hero({ hero, profile, github, layout }) {
   const reduce = useReducedMotion();
+  const [primary] = liveLinks([{ label: hero.primaryLabel, href: hero.primaryUrl }], layout);
+  const [secondary] = liveLinks([{ label: hero.secondaryLabel, href: hero.secondaryUrl }], layout);
   const rise = (delay) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
@@ -16,7 +19,7 @@ export default function Hero({ hero, profile, github }) {
   return (
     <section id="top" className="flex min-h-[100svh] flex-col">
       <div className="relative h-[46svh] min-h-[320px] w-full md:h-[56svh]">
-        <CodeWall words={[profile.shortName.toUpperCase(), '</>', 'DEV']} />
+        <CodeWall words={hero.words?.length ? hero.words : [profile.shortName.toUpperCase()]} />
       </div>
       <div className="mx-auto grid w-full max-w-[1400px] flex-1 content-center gap-x-10 gap-y-6 px-5 pb-10 pt-6 md:px-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
@@ -30,10 +33,10 @@ export default function Hero({ hero, profile, github }) {
         <div className="lg:col-span-5">
           <motion.p className="max-w-xl leading-relaxed text-soft" {...rise(0.45)}>{hero.intro}</motion.p>
           <motion.div className="mt-5 flex flex-wrap items-center gap-3" {...rise(0.6)}>
-            <Magnetic strength={0.2}>
-              <a href="#work" className="inline-flex h-12 items-center rounded-lg bg-accent px-6 font-medium text-accent-ink transition-opacity hover:opacity-85">View my work</a>
-            </Magnetic>
-            {profile.resumeUrl && <a href={profile.resumeUrl} className="inline-flex h-12 items-center rounded-lg border border-line px-6 font-medium transition-colors hover:border-fg">Résumé</a>}
+            {primary && <Magnetic strength={0.2}>
+              <a href={primary.href} className="inline-flex h-12 items-center rounded-lg bg-accent px-6 font-medium text-accent-ink transition-opacity hover:opacity-85">{primary.label}</a>
+            </Magnetic>}
+            {secondary && <a href={secondary.href} className="inline-flex h-12 items-center rounded-lg border border-line px-6 font-medium transition-colors hover:border-fg">{secondary.label}</a>}
             {github && <a href={github} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center px-2 font-medium text-soft hover:text-fg">GitHub ↗</a>}
           </motion.div>
           {profile.available && (

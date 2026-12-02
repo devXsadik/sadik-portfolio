@@ -2,18 +2,17 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import { SHOWCASE } from '@/lib/showcase';
 import { EASE } from './motion';
 
 // A run view, like a CI job: pick a project and watch its stages execute.
 // `step` counts finished stages; it stops at the end until replayed.
-export default function Pipeline() {
+export default function Pipeline({ pipelines }) {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.3 });
   const reduce = useReducedMotion();
   const [tab, setTab] = useState(0);
   const [step, setStep] = useState(0);
-  const job = SHOWCASE[tab];
+  const job = pipelines[tab] ?? pipelines[0];
   const total = job.stages.length;
   const shown = reduce ? total : step;
   const done = shown >= total;
@@ -28,7 +27,7 @@ export default function Pipeline() {
   const onKey = (e) => {
     const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!move) return;
-    const n = (tab + move + SHOWCASE.length) % SHOWCASE.length;
+    const n = (tab + move + pipelines.length) % pipelines.length;
     pick(n);
     e.currentTarget.children[n].focus();
   };
@@ -36,12 +35,12 @@ export default function Pipeline() {
   return (
     <div ref={ref} className="overflow-hidden rounded-2xl border border-line bg-bg shadow-[0_30px_80px_-40px_rgb(0_0_0/0.45)]">
       <div className="flex overflow-x-auto border-b border-line bg-raised" role="tablist" aria-label="Projects" onKeyDown={onKey}>
-        {SHOWCASE.map((s, i) => (
+        {pipelines.map((s, i) => (
           <button
-            key={s.slug}
+            key={s.file}
             type="button"
             role="tab"
-            id={`job-${s.slug}`}
+            id={`job-${s.file}`}
             aria-selected={i === tab}
             aria-controls="job-panel"
             tabIndex={i === tab ? 0 : -1}
@@ -54,10 +53,10 @@ export default function Pipeline() {
         ))}
       </div>
 
-      <div id="job-panel" role="tabpanel" aria-labelledby={`job-${job.slug}`} className="p-5 md:p-6">
+      <div id="job-panel" role="tabpanel" aria-labelledby={`job-${job.file}`} className="p-5 md:p-6">
         <p className="text-sm text-muted">Input: <span className="text-fg">{job.input}</span></p>
         <ol className="relative mt-3 sm:min-h-[19.5rem]">
-          {job.stages.map(([title, text], i) => {
+          {job.stages.map(({ title, text }, i) => {
             const ok = i < shown;
             const running = i === shown && !done;
             return (
@@ -85,7 +84,7 @@ export default function Pipeline() {
         <p className={done ? 'font-medium text-accent' : 'text-muted'}>{done ? job.result : `Running stage ${shown + 1} of ${total}`}</p>
         <span className="flex gap-4">
           {!reduce && done && <button type="button" onClick={() => setStep(0)} className="link-u text-soft hover:text-fg">Run again</button>}
-          <Link href={`/work/${job.slug}`} className="link-u font-medium">Case study</Link>
+          {job.slug && <Link href={`/work/${job.slug}`} className="link-u font-medium">Case study</Link>}
         </span>
       </div>
     </div>

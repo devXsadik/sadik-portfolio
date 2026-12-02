@@ -23,7 +23,7 @@ export default function SmoothScroll() {
       if (!a) return;
       const hash = a.getAttribute('href').replace(/^\//, '');
       if (window.location.pathname !== '/' && a.getAttribute('href').startsWith('/#')) return;
-      const el = document.querySelector(hash);
+      const el = document.getElementById(hash.slice(1));
       if (!el) return;
       e.preventDefault();
       lenis.scrollTo(el, { offset: -24 });

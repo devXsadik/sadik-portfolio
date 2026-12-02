@@ -20,6 +20,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/**': ['./content/**/*'],
   },
+  async redirects() {
+    return [{ source: '/resume.html', destination: '/hanjala-habib-sadik-cv.pdf', permanent: false }];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

@@ -8,9 +8,11 @@ import ThemeToggle from '@/components/site/ThemeToggle';
 
 const NAV = [
   { href: '/admin', label: 'Overview' },
+  { href: '/admin/layout-editor', label: 'Page layout' },
   { href: '/admin/site', label: 'Site content' },
   { href: '/admin/projects', label: 'Projects' },
   { href: '/admin/posts', label: 'Blog posts' },
+  { href: '/admin/media', label: 'Media' },
 ];
 
 export default function AdminShell({ children }) {
