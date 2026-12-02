@@ -1,0 +1,222 @@
+{
+  "profile": {
+    "name": "Hanjala Habib Sadik",
+    "shortName": "Sadik",
+    "role": "Full-stack web developer",
+    "location": "Dhaka, Bangladesh",
+    "timezone": "Asia/Dhaka",
+    "email": "sadik.work.bd@gmail.com",
+    "available": true,
+    "availability": "Open to internships, freelance and junior roles",
+    "photo": "/images/sadik.webp",
+    "resumeUrl": "/resume.html"
+  },
+  "hero": {
+    "eyebrow": "Full-stack & AI engineer · CSE at DIU",
+    "headline": "I build web apps and AI systems that are *fast to use* and *easy to trust.*",
+    "intro": "I'm Sadik, a computer science student in Dhaka. I build full-stack products with React, Next.js and Python, and AI systems where the important decisions are made by rules you can test."
+  },
+  "about": {
+    "heading": "A developer who cares about the *boring* parts too.",
+    "body": "I started building for the web in 2024 and most of what I know came from shipping: a cricket community with live chat, an open-source map of Bangladesh on npm, a GPU failure predictor trained on real cluster data, and Aegis, an AI surveillance system that is my final-year project.\n\nI like the work between the screens: clean data models, sensible APIs, auth that doesn't leak, tests that run on every push, and interfaces that stay quick on a mid-range Android phone over 4G. When I use AI, I keep the decisions that matter in deterministic code and let the model do what it's good at.\n\nI'm finishing my B.Sc. in Computer Science & Engineering at Daffodil International University and compete in hackathons with Team Binary DIU. I'm looking for a team where I can learn from people better than me.",
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Dhaka, Bangladesh (UTC+6)"
+      },
+      {
+        "label": "Studying",
+        "value": "B.Sc. CSE, Daffodil International University · CGPA 3.92 · graduating 2026"
+      },
+      {
+        "label": "Team",
+        "value": "Team Binary DIU (hackathons and contests)"
+      },
+      {
+        "label": "Focus",
+        "value": "Full-stack JavaScript, Python APIs, applied AI and computer vision"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "period": "2026",
+      "title": "Hackathons with Team Binary DIU",
+      "org": "SUST CSE Carnival · ICT Fest · AI Builders Congress",
+      "description": "Built TicketAnalyzer, a support-triage API, for the Codex hackathon at SUST CSE Carnival, and a concurrency-safe booking API for the ICT Fest preliminary. Now designing AinPath for the AI Builders Congress finale in December.",
+      "tags": [
+        "FastAPI",
+        "LLM pipelines",
+        "Docker"
+      ]
+    },
+    {
+      "period": "2026",
+      "title": "Final-year project: Aegis",
+      "org": "Daffodil International University",
+      "description": "An AI surveillance system with a six-stage computer vision pipeline, watchlist face recognition, GPS-tagged alerts and an operator dashboard, backed by 200+ automated tests.",
+      "tags": [
+        "YOLOv8",
+        "OpenCV",
+        "React"
+      ]
+    },
+    {
+      "period": "2026",
+      "title": "Open source and machine learning",
+      "org": "Personal projects",
+      "description": "Published bd-map-explorer to npm, and trained ComputePulse on 796,582 real GPU-cluster jobs to predict failures with a ROC-AUC of 0.924.",
+      "tags": [
+        "npm",
+        "LightGBM",
+        "SHAP"
+      ]
+    },
+    {
+      "period": "2025",
+      "title": "Shipping full products",
+      "org": "Personal and freelance projects",
+      "description": "Built CricketHub-BD with live Socket.io chat and JWT auth, plus React apps with Firebase auth, routing and charts, deployed on Vercel.",
+      "tags": [
+        "MERN",
+        "Socket.io",
+        "Firebase"
+      ]
+    },
+    {
+      "period": "2024",
+      "title": "Started building for the web",
+      "org": "Self-taught, alongside university",
+      "description": "Learned HTML, CSS and JavaScript, then React and Node, and published my first sites in early 2025.",
+      "tags": [
+        "JavaScript",
+        "React",
+        "Node.js"
+      ]
+    },
+    {
+      "period": "Graduating 2026",
+      "title": "B.Sc. in Computer Science & Engineering",
+      "org": "Daffodil International University",
+      "description": "Data structures and algorithms, object-oriented programming, databases and artificial intelligence. CGPA 3.92.",
+      "tags": [
+        "DSA",
+        "DBMS",
+        "AI"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Redux Toolkit",
+        "Motion",
+        "Vite"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "Flask",
+        "REST APIs",
+        "Socket.io",
+        "JWT & OAuth2"
+      ]
+    },
+    {
+      "group": "AI & data",
+      "items": [
+        "LangGraph",
+        "Gemini & Groq APIs",
+        "YOLOv8",
+        "OpenCV",
+        "LightGBM",
+        "SHAP",
+        "Pandas"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "MongoDB",
+        "PostgreSQL",
+        "MySQL",
+        "Firestore",
+        "Redis",
+        "SQLite"
+      ]
+    },
+    {
+      "group": "Tooling",
+      "items": [
+        "Git",
+        "GitHub Actions",
+        "Docker",
+        "Vercel",
+        "Firebase",
+        "Linux",
+        "pytest"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C / C++",
+        "SQL"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "Understand first",
+      "text": "I ask about the users and the constraints before I touch the code. Most bugs are really misunderstandings."
+    },
+    {
+      "title": "Small, visible steps",
+      "text": "You see working software early and often, not a big reveal at the end."
+    },
+    {
+      "title": "Stay after launch",
+      "text": "I fix what breaks, write down how things work, and hand over code someone else can read."
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/devXsadik",
+      "handle": "@devXsadik"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hanjala-habib-sadik-644680346/",
+      "handle": "in/hanjala-habib-sadik"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:sadik.work.bd@gmail.com",
+      "handle": "sadik.work.bd@gmail.com"
+    }
+  ],
+  "contact": {
+    "heading": "Have something in mind? *Let's talk.*",
+    "text": "Tell me what you're building. I usually reply within a day (Dhaka time)."
+  },
+  "seo": {
+    "title": "Hanjala Habib Sadik, full-stack web developer",
+    "description": "Hanjala Habib Sadik is a full-stack web developer in Dhaka, Bangladesh, building with React, Next.js, Node.js and MongoDB.",
+    "url": "https://hanjala-habib-sadik.vercel.app",
+    "ogImage": "/og-image.png"
+  }
+}
