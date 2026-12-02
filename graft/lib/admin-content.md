@@ -1,0 +1,17 @@
+# lib/admin-content.js
+
+- slugify · function · L20-L28 — function slugify(s = '')
+- dir · function · L30-L30 — dir = (c)
+- file · function · L31-L31 — file = (c, slug)
+- getSiteData · function · L33-L36 — async function getSiteData()
+- saveSiteData · function · L39-L48 — async function saveSiteData(data)
+- listEntries · function · L50-L60 — async function listEntries(collection)
+- getEntry · function · L62-L65 — async function getEntry(collection, slug)
+- cleanData · function · L67-L82 — function cleanData(collection, data)
+- saveEntry · function · L84-L99 — async function saveEntry(collection, { slug, previousSlug, data, body })
+- deleteEntry · function · L101-L105 — async function deleteEntry(collection, slug)
+- reorderEntries · function · L108-L123 — async function reorderEntries(collection, slugs)
+- listUploads · function · L128-L130 — async function listUploads()
+- deleteUpload · function · L132-L144 — async function deleteUpload(url)
+- looksLike · function · L155-L167 — function looksLike(ext, b)
+- saveUpload · function · L171-L182 — async function saveUpload(fileObj)

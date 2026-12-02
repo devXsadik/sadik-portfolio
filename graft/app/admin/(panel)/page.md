@@ -1,0 +1,3 @@
+# app/admin/(panel)/page.jsx
+
+- Page · function · L5-L7 — function Page()

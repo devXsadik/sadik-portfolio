@@ -1,0 +1,17 @@
+# components/admin/fields.jsx
+
+- Field · function · L9-L17 — function Field({ label, hint, children, className = '' })
+- Text · function · L19-L25 — function Text({ label, hint, value, onChange, className, ...rest })
+- TextArea · function · L27-L33 — function TextArea({ label, hint, value, onChange, rows = 4, className, ...rest })
+- Select · function · L35-L45 — function Select({ label, value, onChange, options, className })
+- Toggle · function · L47-L66 — function Toggle({ label, hint, checked, onChange })
+- Tags · function · L69-L106 — function Tags({ label, hint, value = [], onChange, placeholder = 'Type and press Enter' })
+- add · function · L72-L76 — add = (raw)
+- ImageField · function · L108-L167 — function ImageField({ label, hint, value, onChange })
+- pick · function · L114-L128 — pick = async (file)
+- FileField · function · L170-L195 — function FileField({ label, hint, value, onChange })
+- pick · function · L174-L185 — pick = async (file)
+- LinkList · function · L197-L213 — function LinkList({ label, items = [], onChange })
+- Repeater · function · L216-L260 — function Repeater({ label, items = [], onChange, blank, render, itemLabel })
+- update · function · L217-L217 — update = (i, patch)
+- move · function · L218-L224 — move = (i, d)

@@ -1,0 +1,15 @@
+{
+  "nodeCount": 430,
+  "edgeCount": 1030,
+  "languages": [
+    "javascript",
+    "jsx"
+  ],
+  "totalCount": 430,
+  "readyCount": 0,
+  "staleCount": 0,
+  "dirty": false,
+  "syncing": false,
+  "syncedAt": "2026-12-02T18:12:20.834Z",
+  "lastFile": "page.jsx"
+}
